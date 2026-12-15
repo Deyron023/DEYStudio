@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DEYStudio · Audit des alternatives libres aux applications Adobe</title>
+<style>
+:root { color-scheme:dark; --bg:#1e1e1e; --panel:#252525; --bar:#323232; --edge:#414141; --fg:#e4e4e4; --muted:#bcbcbc; --blue:#4b9bff; --link:#86beff; --offset:88px }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { scroll-padding-top:var(--offset) }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.53 "Segoe UI",Arial,sans-serif }
+a { color:var(--link); text-underline-offset:3px; text-decoration-color:#5279a5 }
+a:hover { color:white; text-decoration-color:var(--blue) }
+:focus-visible { outline:2px solid var(--blue); outline-offset:3px }
+header { position:sticky; top:0; z-index:2; background:var(--panel); border-bottom:1px solid #101010 }
+.bar, .layout { max-width:1536px; margin:auto; padding-inline:clamp(22px,3vw,54px); display:grid; grid-template-columns:202px minmax(0,1fr); gap:clamp(24px,3vw,48px) }
+.bar { min-height:64px; align-items:center }
+.brand { color:white; font-size:21px; font-weight:650; letter-spacing:-.7px; text-decoration:none }
+.brand span { color:var(--blue) }
+.actions, .search, button { display:flex; align-items:center }
+.actions { gap:16px }
+.search { flex:1; max-width:460px; gap:9px; background:#191919; border:1px solid #555; border-radius:5px; padding:0 10px; height:36px }
+.search:focus-within { border-color:var(--blue); box-shadow:0 0 0 1px var(--blue) }
+svg { width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+input, button { font:inherit; font-size:14px; color:inherit }
+input { width:100%; min-width:0; background:transparent; border:0; outline:0 !important }
+input::-webkit-search-cancel-button { display:none }
+input::placeholder, .search svg, output { color:var(--muted) }
+button { cursor:pointer; padding:6px 13px; gap:8px; border-radius:5px; border:1px solid #616161; background:var(--bar); white-space:nowrap }
+button:hover { background:#444; color:white }
+#clear { padding:4px; background:transparent; border:0 }
+#clear:hover { background:var(--bar) }
+#print { margin-left:auto }
+output { font-size:13px }
+nav { position:sticky; align-self:start; top:var(--offset); margin-top:32px }
+nav p, nav span { font-size:12px; color:var(--muted); font-weight:500; letter-spacing:1px }
+nav p { padding:0 12px; text-transform:uppercase; margin:0 0 16px }
+nav a { display:flex; align-items:center; gap:12px; padding:10px 12px; margin:3px 0; border-left:3px solid transparent; text-decoration:none; font-size:15px; color:var(--fg) }
+nav a[href]:hover { background:#292929 }
+nav a[aria-current] { background:#253749; border-left-color:var(--blue); color:white; font-weight:600 }
+nav a[aria-current] span { color:var(--link) }
+nav a[aria-disabled] { color:#868686 }
+main { min-width:0; padding:32px 0 72px; overflow-wrap:anywhere }
+section + section { margin-top:64px; border-top:1px solid var(--edge); padding-top:34px }
+h1,h2,h3 { color:#fafafa; font-weight:600; line-height:1.2; text-wrap:balance }
+h1 { margin:0 0 18px; font-size:clamp(28px,2.4vw,36px); letter-spacing:-.035em }
+h2 { font-size:22px; margin:36px 0 15px; letter-spacing:-.02em }
+h3 { font-size:18px; margin:26px 0 12px }
+section > p, li { max-width:94ch; margin:12px 0 }
+h1 + p { color:var(--muted) }
+strong { color:#fff; font-weight:650 }
+code { font: .9em Consolas,monospace; color:#d5e8ff }
+ol,ul { padding-left:1.5em }
+li { padding-left:6px }
+li::marker { color:var(--link); font-weight:600 }
+table { width:100%; border-collapse:collapse; table-layout:fixed; margin:20px 0 24px; font-size:14px; line-height:1.48; background:var(--panel) }
+th,td { text-align:left; vertical-align:top; padding:14px 15px; border:1px solid var(--edge) }
+th { background:var(--bar); color:white; font-weight:600; font-size:13px; padding-block:11px }
+td:first-child { font-weight:600; color:white }
+.cols-3 th:first-child { width:20% }
+.cols-3 th:nth-child(2) { width:47% }
+.cols-4 th:first-child { width:16% }
+.cols-4 th:nth-child(2) { width:21% }
+.cols-4 th:nth-child(3) { width:28% }
+tbody tr:hover { background:#2c3036 }
+#empty { padding:28px 0 }
+#empty button { margin-top:16px }
+#printed { display:none }
+@media screen and (max-width:1080px) {
+ :root { --offset:130px }
+ .bar { grid-template-columns:auto minmax(0,1fr) }
+ .layout { display:block }
+ nav { display:flex; align-items:stretch; position:sticky; top:65px; z-index:1; background:var(--bg); margin:0; border-bottom:1px solid var(--edge) }
+ nav p, nav span { display:none }
+ nav a { border-left:0; border-bottom:3px solid transparent; margin:0; font-size:14px; justify-content:center }
+ nav a[aria-current] { background:none; border-color:var(--blue) }
+ main { padding-top:24px }
+}
+@media screen and (max-width:760px) {
+ :root { --offset:170px }
+ .bar, .layout { padding-inline:16px }
+ .bar { grid-template-columns:1fr auto; gap:9px; padding-block:9px }
+ .actions { display:contents }
+ .search { grid-column:1/-1; grid-row:2; max-width:none }
+ #print { grid-column:2; grid-row:1; font-size:13px; padding:4px 9px }
+ output { grid-column:1/-1; grid-row:3; line-height:1.15 }
+ nav { top:95px; display:grid; grid-template-columns:repeat(5,1fr); background:var(--bg) }
+ body.filtered nav { top:119px }
+ nav a { align-items:center; text-align:center; font-size:12px; line-height:1.25; padding:8px 3px }
+ h2 { font-size:20px }
+ section + section { margin-top:35px; padding-top:24px }
+ table, tbody, tr, td { display:block }
+ table { background:none }
+ thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+ tbody tr { margin-bottom:16px; background:var(--panel); border:1px solid var(--edge) }
+ td { border:0; padding:10px 14px }
+ td:first-child { font-size:16px; background:var(--bar) }
+ td:not(:first-child)::before { display:block; content:attr(data-label); color:var(--muted); font-weight:600; font-size:12px; margin:0 0 4px }
+}
+@media print {
+ @page { margin:15mm 12mm }
+ :root { color-scheme:light; --fg:#111; --muted:#333; --link:#174673; --bg:white; --panel:white; --bar:#eee; --edge:#aaa }
+ body { font-size:10pt; line-height:1.35 }
+ header,nav,#empty button { display:none }
+ #printed { display:block; font-size:9pt; margin-bottom:16pt; color:#444 }
+ .layout,main { display:block; padding:0 }
+ h1,h2,h3,strong,th,td:first-child,code { color:black }
+ h1,h2,h3 { break-after:avoid }
+ h1 { font-size:18pt }
+ h2 { font-size:13pt; margin-top:15pt }
+ h3 { font-size:11pt }
+ table,th { font-size:8.5pt; line-height:1.35 }
+ th,td { padding:5pt }
+ thead { display:table-header-group }
+ tr,li { break-inside:avoid }
+ section + section { margin-top:24pt; padding-top:16pt }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="brand" href="#synthese"><span>DEY</span>Studio</a>
+  <div class="actions" hidden>
+   <div class="search" role="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+    <input id="query" type="search" autocomplete="off" placeholder="Rechercher une application, un format…" aria-label="Rechercher dans l’audit" aria-controls="audit">
+    <button id="clear" type="button" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+   </div>
+   <output for="query" aria-live="polite" hidden></output>
+   <button id="print" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6V2h10v4M5 15H2V7h16v8h-3M5 12h10v6H5zM15 9h.1"/></svg>Imprimer</button>
+  </div>
+ </div>
+</header>
+<div class="layout">
+ <nav aria-label="Chapitres de l’audit"><p>Sommaire</p>
+<a href="#synthese"><span>01</span>Synthèse</a>
+<a href="#image"><span>02</span>Image et photo</a>
+<a href="#video"><span>03</span>Vidéo et son</a>
+<a href="#complements"><span>04</span>3D, web et IA</a>
+<a href="#documents"><span>05</span>Documents</a>
+
+ </nav>
+ <main id="audit">
+  <div id="printed">DEYStudio · Audit des alternatives libres aux applications Adobe</div>
+  <div id="empty" hidden><h2>Aucun résultat</h2>Essayez un autre nom ou un format de fichier.<button type="button">Réinitialiser la recherche</button></div>
+<section id="synthese" aria-labelledby="synthese-titre"><h1 id="synthese-titre">Quelle suite libre pour la création sous Windows ?</h1>
+<p><strong>Recommandation du 15 décembre 2026</strong> — Commencer par Inkscape pour les tracés, GIMP pour le photomontage et darktable pour les RAW. Ce trio permet d’isoler les préférences et d’appliquer un thème commun. Ajouter Krita pour le dessin, puis Kdenlive pour le montage. Choisir les autres modules selon les fichiers à produire.</p>
+<p>Le périmètre suit les <a href="https://helpx.adobe.com/fr/creative-cloud/apps.html" target="_blank" rel="noopener noreferrer">applications créatives répertoriées par Adobe</a>, les <a href="https://www.adobe.com/fr/products/" target="_blank" rel="noopener noreferrer">outils PDF</a> et la gamme Substance 3D. Il inclut des applications anciennes pour récupérer des projets. Les services web sont distingués des logiciels de bureau. Les offres commerciales de marketing, de formation et de gestion d’entreprise sont hors périmètre.</p>
+<p><strong>Essai d’Inkscape</strong> — Dans DEYStudio, sélectionner <strong>Inkscape → Essayer Horizon.svg</strong>. Le test sur la <a href="https://inkscape.org/release/inkscape-1.4.4/windows/64-bit/compressed-7z/dl/" target="_blank" rel="noopener noreferrer">version portable 1.4.4</a> a confirmé les menus français, les icônes monochromes, les cinq calques à droite et la touche <strong>P</strong> pour la plume. Le profil de travail est distinct du profil ordinaire.</p>
+<p><strong>État des autres thèmes</strong> — Les feuilles de style de GIMP et darktable ont été lues sans erreur par GTK 3. Leurs profils et leurs commandes de lancement ont été testés sur des emplacements simulés. Les fichiers de Krita et Blender ont fait l’objet de contrôles de structure. Le rendu dans ces quatre logiciels reste à vérifier.</p>
+<h2 id="synthese-choisir-le-premier-ensemble">Choisir le premier ensemble</h2>
+<table class="cols-4">
+<thead>
+<tr>
+<th scope="col">Besoin</th>
+<th scope="col">Logiciels à associer</th>
+<th scope="col">Ce que fournit DEYStudio</th>
+<th scope="col">Critère pour adopter cet ensemble</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Besoin">Logos et affiches</td>
+<td data-label="Logiciels à associer">Inkscape · GIMP</td>
+<td data-label="Ce que fournit DEYStudio">Profils Graphite séparés. Raccourcis Illustrator fournis par Inkscape quand ils sont présents.</td>
+<td data-label="Critère pour adopter cet ensemble">Tracés, textes et transparences du SVG et du PDF conformes à l’épreuve.</td>
+</tr>
+<tr>
+<td data-label="Besoin">Photographie et dessin</td>
+<td data-label="Logiciels à associer">darktable · Krita · digiKam en option</td>
+<td data-label="Ce que fournit DEYStudio">Profil séparé de développement, palette Krita à importer, thème natif du catalogueur.</td>
+<td data-label="Critère pour adopter cet ensemble">Rendu RAW validé, métadonnées conservées et stylet testé.</td>
+</tr>
+<tr>
+<td data-label="Besoin">Imprimés et livres</td>
+<td data-label="Logiciels à associer">Scribus · Writer</td>
+<td data-label="Ce que fournit DEYStudio">Réglages manuels des panneaux. Possibilité de conserver Writer dans DEYOffice.</td>
+<td data-label="Critère pour adopter cet ensemble">IDML relu page par page, PDF/X accepté par l’imprimeur.</td>
+</tr>
+<tr>
+<td data-label="Besoin">Montage, son et effets</td>
+<td data-label="Logiciels à associer">Kdenlive · Audacity · Blender ou Natron</td>
+<td data-label="Ce que fournit DEYStudio">Espaces de travail conseillés et thème Blender à importer.</td>
+<td data-label="Critère pour adopter cet ensemble">Contrôle d’un montage court, du son, des titres et du rendu final.</td>
+</tr>
+<tr>
+<td data-label="Besoin">Interfaces et sites</td>
+<td data-label="Logiciels à associer">Penpot · Phoenix Code</td>
+<td data-label="Ce que fournit DEYStudio">Réglages sombres natifs et aperçu web.</td>
+<td data-label="Critère pour adopter cet ensemble">Prototype cliquable et pages testés dans les navigateurs cibles.</td>
+</tr>
+<tr>
+<td data-label="Besoin">Documents</td>
+<td data-label="Logiciels à associer">Okular · PDFsam Basic · NAPS2 · Draw</td>
+<td data-label="Ce que fournit DEYStudio">Accès aux outils locaux et procédures par opération.</td>
+<td data-label="Critère pour adopter cet ensemble">Ordre des pages, reconnaissance, formulaires et annotations vérifiés.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour les variantes grand public, <strong>Photoshop Elements et Photoshop Express</strong> se répartissent entre GIMP et darktable, <strong>Premiere Elements</strong> entre Shotcut et Kdenlive. Récupérer les originaux et un export de référence de chaque projet. Le classement en albums et les modèles prêts à l’emploi nécessitent une reprise.</p>
+<h2 id="synthese-ce-que-change-le-theme-graphite">Ce que change le thème Graphite</h2>
+<p>Le lanceur reprend les repères visuels des logiciels de création avec du gris neutre, des séparations fines, une sélection bleue et un panneau de propriétés à droite. Les thèmes visent les commandes autour du document. La gestion colorimétrique, les couleurs des illustrations et les profils d’impression restent du ressort des éditeurs.</p>
+<table class="cols-3">
+<thead>
+<tr>
+<th scope="col">Éditeur</th>
+<th scope="col">Méthode</th>
+<th scope="col">Retour à l’environnement habituel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Éditeur">Inkscape 1.4.3 et 1.4.4</td>
+<td data-label="Méthode"><a href="https://wiki.inkscape.org/wiki/Environment_variables" target="_blank" rel="noopener noreferrer">Dossier de préférences distinct</a>, thème sombre, icônes symboliques et <a href="https://wiki.inkscape.org/wiki/index.php/Release_notes/1.4.3" target="_blank" rel="noopener noreferrer">feuille de style utilisateur</a>.</td>
+<td data-label="Retour à l’environnement habituel">Fermer l’éditeur et choisir « Ouvrir sans Graphite ».</td>
+</tr>
+<tr>
+<td data-label="Éditeur">GIMP 3</td>
+<td data-label="Méthode"><a href="https://developer.gimp.org/api/3.0/libgimp/func.directory.html" target="_blank" rel="noopener noreferrer">Dossier GIMP3_DIRECTORY</a>, <a href="https://www.gimp.org/man/gimprc.html" target="_blank" rel="noopener noreferrer">réglages du thème</a> et <a href="https://github.com/GNOME/gimp/blob/GIMP_3_0_4/app/gui/themes.c" target="_blank" rel="noopener noreferrer">gimp.css</a>.</td>
+<td data-label="Retour à l’environnement habituel">Lancer GIMP directement. Le profil de travail reste disponible dans DEYStudio.</td>
+</tr>
+<tr>
+<td data-label="Éditeur">darktable 5</td>
+<td data-label="Méthode"><a href="https://docs.darktable.org/usermanual/5.6/en/special-topics/program-invocation/darktable/" target="_blank" rel="noopener noreferrer">Configuration et catalogue séparés</a> et <a href="https://docs.darktable.org/usermanual/5.6/en/preferences-settings/config-directory/" target="_blank" rel="noopener noreferrer">CSS utilisateur</a>.</td>
+<td data-label="Retour à l’environnement habituel">Pour retrouver le catalogue initial, fermer darktable et le relancer normalement. Tester sur des copies car les fichiers XMP peuvent accompagner les photos.</td>
+</tr>
+<tr>
+<td data-label="Éditeur">Krita et Blender</td>
+<td data-label="Méthode">Palette KDE et préréglage XML à importer volontairement.</td>
+<td data-label="Retour à l’environnement habituel">Sélectionner à nouveau le thème précédent dans l’éditeur.</td>
+</tr>
+<tr>
+<td data-label="Éditeur">Autres applications</td>
+<td data-label="Méthode">Utiliser les préréglages natifs et les dispositions proposées dans chaque chapitre.</td>
+<td data-label="Retour à l’environnement habituel">Garder une copie de la disposition de départ.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="synthese-methode-et-limites">Méthode et limites</h2>
+<p>Le lanceur recherche les programmes dans les dossiers courants et les entrées de désinstallation de Windows. Pour une installation portable ou personnalisée, choisissez <strong>Localiser…</strong> dans la fiche de l’application.</p>
+<p>Les rapprochements reposent sur les fonctions, les échanges de fichiers, la licence du logiciel et les moyens de modifier son interface. Les sources sont liées dans les tableaux. Les licences des ressources, des modèles d’IA, des polices et des services hébergés sont à examiner séparément. Les essais de migration décrits restent à faire sur des copies de véritables projets.</p>
+</section>
+<section id="image" aria-labelledby="image-titre"><h1 id="image-titre">Image, photographie et édition</h1>
+<p>Audit documentaire du 15 décembre 2026 pour Windows. Les applications sont disponibles séparément. Les réglages proposés et les échanges de fichiers restent à essayer sur des copies de projets réels.</p>
+<p><strong>Premier choix pour la création</strong> — GIMP pour la retouche, Inkscape pour les tracés et Krita pour la peinture au stylet. Pour la photographie, commencer par darktable seul. Ajouter digiKam si le classement constitue un travail à part entière. Pour l’édition, associer Scribus à Writer, déjà utilisé dans DEYOffice.</p>
+<h2 id="image-choisir-selon-le-travail-a-realiser">Choisir selon le travail à réaliser</h2>
+<table class="cols-4">
+<thead>
+<tr>
+<th scope="col">Outil Adobe</th>
+<th scope="col">Logiciel libre sous Windows</th>
+<th scope="col">Ce que l’on peut faire</th>
+<th scope="col">Point à vérifier avant de migrer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Outil Adobe">Photoshop</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://www.gimp.org/downloads/" target="_blank" rel="noopener noreferrer">GIMP 3.2</a> · <a href="https://www.gimp.org/docs/userfaq.html" target="_blank" rel="noopener noreferrer">GPL 3+</a></td>
+<td data-label="Ce que l’on peut faire">Retoucher, détourer et assembler des images avec calques et masques. Conserver un original de travail en XCF.</td>
+<td data-label="Point à vérifier avant de migrer">Comparer les modes de fusion et le rendu des effets après <a href="https://docs.gimp.org/3.2/fr/file-psd-export.html" target="_blank" rel="noopener noreferrer">export PSD</a>. Vérifier que les textes et objets importants restent modifiables.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Illustrator</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://inkscape.org/release/1.4.4/windows/" target="_blank" rel="noopener noreferrer">Inkscape</a> · <a href="https://wiki.inkscape.org/wiki/License_Discussion" target="_blank" rel="noopener noreferrer">GPL 2+</a></td>
+<td data-label="Ce que l’on peut faire">Créer logos, pictogrammes et illustrations en SVG. Livrer un PDF ou un SVG simple.</td>
+<td data-label="Point à vérifier avant de migrer">Pour un fichier AI, demander une <a href="https://helpx.adobe.com/fr/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html" target="_blank" rel="noopener noreferrer">copie compatible PDF</a>. <a href="https://wiki.inkscape.org/wiki/index.php/Inkscape_for_Adobe_Illustrator_users" target="_blank" rel="noopener noreferrer">Vérifier les dégradés, transparences et textes</a>. Conserver le fichier AI source.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Fresco</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://krita.org/fr/download/" target="_blank" rel="noopener noreferrer">Krita</a> · <a href="https://krita.org/fr/about/license/" target="_blank" rel="noopener noreferrer">GPL 3</a></td>
+<td data-label="Ce que l’on peut faire">Dessiner au stylet, mélanger les couleurs et travailler par calques dans un fichier KRA.</td>
+<td data-label="Point à vérifier avant de migrer"><a href="https://helpx.adobe.com/fr/fresco/desktop/draw-paint-animate-and-share/publish-export-share.html" target="_blank" rel="noopener noreferrer">Exporter depuis Fresco en PSD</a>, puis <a href="https://docs.krita.org/fr/general_concepts/file_formats/file_psd.html" target="_blank" rel="noopener noreferrer">inspecter chaque calque dans Krita</a>. Les comportements des pinceaux ne se transfèrent pas avec les pixels.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Lightroom Classic</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://www.darktable.org/install/" target="_blank" rel="noopener noreferrer">darktable</a> · <a href="https://github.com/darktable-org/darktable" target="_blank" rel="noopener noreferrer">GPL 3</a></td>
+<td data-label="Ce que l’on peut faire">Cataloguer des photos locales et développer les RAW sans modifier les originaux.</td>
+<td data-label="Point à vérifier avant de migrer"><a href="https://docs.darktable.org/usermanual/5.6/fr/overview/sidecar-files/sidecar-import/" target="_blank" rel="noopener noreferrer">Importer les fichiers XMP associés</a> pour récupérer notes, mots-clés, coordonnées et certains réglages. Prévoir des différences de rendu. Garder le catalogue LRCAT.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Lightroom</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://www.darktable.org/about/" target="_blank" rel="noopener noreferrer">darktable</a></td>
+<td data-label="Ce que l’on peut faire">Développer et exporter les originaux disponibles localement.</td>
+<td data-label="Point à vérifier avant de migrer">Pour les images stockées uniquement en ligne, récupérer les originaux avant l’essai. La <a href="https://helpx.adobe.com/fr/lightroom-classic/desktop/kb/lightroom-feature-comparison.html" target="_blank" rel="noopener noreferrer">synchronisation Lightroom entre appareils</a> reste hors de ce périmètre.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Camera Raw</td>
+<td data-label="Logiciel libre sous Windows">darktable ou <a href="https://rawtherapee.com/" target="_blank" rel="noopener noreferrer">RawTherapee</a> · GPL 3</td>
+<td data-label="Ce que l’on peut faire">Développer un RAW avant la retouche. <a href="https://www.gimp.org/docs/userfaq.html" target="_blank" rel="noopener noreferrer">GIMP peut appeler l’un de ces deux logiciels</a>.</td>
+<td data-label="Point à vérifier avant de migrer">Essayer un fichier de chaque boîtier et contrôler l’objectif, le profil colorimétrique et les hautes lumières. Conserver un TIFF de référence pour les images déjà validées.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Bridge</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://www.digikam.org/download/" target="_blank" rel="noopener noreferrer">digiKam</a> · <a href="https://apps.kde.org/digikam/" target="_blank" rel="noopener noreferrer">GPL 2+</a></td>
+<td data-label="Ce que l’on peut faire">Trier les médias, attribuer notes et étiquettes, consulter les métadonnées et traiter des lots.</td>
+<td data-label="Point à vérifier avant de migrer">Tester une petite collection. Vérifier <a href="https://docs.digikam.org/en/setup_application/metadata_settings.html" target="_blank" rel="noopener noreferrer">les règles de lecture et d’écriture XMP</a> avant de partager un dossier avec darktable ou Bridge.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">InDesign</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://sourceforge.net/projects/scribus/files/scribus/" target="_blank" rel="noopener noreferrer">Scribus</a> · <a href="https://github.com/scribusproject/scribus/blob/master/COPYING" target="_blank" rel="noopener noreferrer">GPL 2+</a></td>
+<td data-label="Ce que l’on peut faire">Composer une publication avec styles et blocs, travailler en SLA, livrer en PDF/X-4.</td>
+<td data-label="Point à vérifier avant de migrer">Demander un IDML, les images liées et un PDF témoin. <a href="https://github.com/scribusproject/scribus/blob/master/doc/en/readme.html" target="_blank" rel="noopener noreferrer">L’import IDML est partiel</a>. Un INDD seul ne suffit pas pour le parcours proposé.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">InCopy</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://www.libreoffice.org/discover/writer/" target="_blank" rel="noopener noreferrer">LibreOffice Writer</a> · <a href="https://www.libreoffice.org/about-us/licenses/" target="_blank" rel="noopener noreferrer">MPL 2.0</a> et Scribus</td>
+<td data-label="Ce que l’on peut faire">Rédiger et réviser dans Writer, valider la version ODT, puis <a href="https://github.com/scribusproject/scribus/blob/master/doc/en/readme.html" target="_blank" rel="noopener noreferrer">importer le texte dans Scribus</a>. Certains fichiers ICML sont également importables.</td>
+<td data-label="Point à vérifier avant de migrer">Prévoir une validation manuelle entre rédaction et mise en page. Les <a href="https://helpx.adobe.com/fr/indesign/desktop/collaborate-and-review/edit-with-incopy/set-up-assignment-packages.html" target="_blank" rel="noopener noreferrer">affectations et verrouillages InCopy</a> ne sont pas repris.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="image-reglages-dinterface-a-privilegier">Réglages d’interface à privilégier</h2>
+<p>Les indications suivantes décrivent les réglages natifs possibles. Avant de modifier les raccourcis, enregistrer le profil actuel si l’application le permet.</p>
+<table class="cols-3">
+<thead>
+<tr>
+<th scope="col">Application</th>
+<th scope="col">Réglages conseillés</th>
+<th scope="col">Limite pratique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Application">GIMP</td>
+<td data-label="Réglages conseillés">Choisir le <a href="https://docs.gimp.org/3.2/fr/gimp-prefs-theme.html" target="_blank" rel="noopener noreferrer">thème sombre</a> et les <a href="https://docs.gimp.org/3.2/fr/gimp-prefs-icon-theme.html" target="_blank" rel="noopener noreferrer">icônes symboliques</a>. En fenêtre unique, placer les outils à gauche, puis <a href="https://docs.gimp.org/3.2/fr/gimp-concepts-docks.html" target="_blank" rel="noopener noreferrer">regrouper Calques, Canaux et Chemins</a> à droite.</td>
+<td data-label="Limite pratique">Tester la largeur des panneaux au redémarrage et sur petit écran.</td>
+</tr>
+<tr>
+<td data-label="Application">Inkscape</td>
+<td data-label="Réglages conseillés">Le profil Graphite place la boîte à outils à gauche et les calques à droite. Dans les <a href="https://wiki.inkscape.org/wiki/index.php/Customizing_Inkscape" target="_blank" rel="noopener noreferrer">préférences d’interface</a>, le jeu de raccourcis Illustrator reste modifiable.</td>
+<td data-label="Limite pratique">La touche P est validée sur la version 1.4.4. Tester les modificateurs et les autres raccourcis de production sur clavier AZERTY.</td>
+</tr>
+<tr>
+<td data-label="Application">Krita</td>
+<td data-label="Réglages conseillés">Choisir un <a href="https://docs.krita.org/fr/reference_manual/main_menu/settings_menu.html" target="_blank" rel="noopener noreferrer">thème sombre</a>, placer couleurs et calques à droite, puis <a href="https://docs.krita.org/fr/reference_manual/resource_management/resource_workspace.html" target="_blank" rel="noopener noreferrer">enregistrer cet espace</a>. Essayer le <a href="https://docs.krita.org/fr/reference_manual/preferences/shortcut_settings.html" target="_blank" rel="noopener noreferrer">jeu de raccourcis Photoshop fourni</a>.</td>
+<td data-label="Limite pratique">Les gestes du stylet se règlent séparément des touches du clavier.</td>
+</tr>
+<tr>
+<td data-label="Application">darktable</td>
+<td data-label="Réglages conseillés">Garder un gris neutre autour de la photo. Utiliser les <a href="https://docs.darktable.org/usermanual/5.6/en/preferences-settings/general/" target="_blank" rel="noopener noreferrer">ajustements CSS dans Préférences → Général</a> pour les boutons et les sélections.</td>
+<td data-label="Limite pratique">Décocher les ajustements pour revenir au thème de base. Contrôler le rendu après chaque mise à jour.</td>
+</tr>
+<tr>
+<td data-label="Application">digiKam</td>
+<td data-label="Réglages conseillés">Choisir un <a href="https://docs.digikam.org/en/setup_application/theme_settings.html" target="_blank" rel="noopener noreferrer">thème intégré</a> tel que Dark-Room. Disposer les albums à gauche, les vignettes au centre et les informations à droite.</td>
+<td data-label="Limite pratique">Vérifier le contraste des icônes et les libellés de couleur sur le thème choisi.</td>
+</tr>
+<tr>
+<td data-label="Application">Scribus</td>
+<td data-label="Réglages conseillés">Placer Propriétés et Propriétés du texte à droite. Adapter le jeu d’icônes au fond dans les préférences d’interface.</td>
+<td data-label="Limite pratique"><a href="https://forums.scribus.net/index.php?topic=5067.0" target="_blank" rel="noopener noreferrer">Des utilisateurs de Scribus 1.6 sous Windows</a> ont signalé des écarts entre le thème système et les icônes. Vérifier sur la version installée avant d’automatiser.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="image-trois-essais-avant-de-basculer-une-production">Trois essais avant de basculer une production</h2>
+<ol>
+<li><strong>Affiche</strong> — Ouvrir un PSD avec masque, texte et effets. Comparer à l’export de référence, modifier un calque, enregistrer en XCF, puis rouvrir le PSD exporté. Distinguer une apparence correcte d’un texte encore modifiable.</li>
+<li><strong>Reportage</strong> — Dupliquer dix RAW et leurs XMP. Contrôler notes et mots-clés après import. Sur un même cliché, darktable et digiKam peuvent écrire tous les deux dans <code>photo.nef.xmp</code>. Choisir un seul logiciel pour écrire les métadonnées pendant l’essai.</li>
+<li><strong>Brochure</strong> — Comparer une maquette IDML de quatre pages à son PDF témoin. Contrôler polices, fins de ligne, images liées, fonds perdus et nombre de pages. Faire valider le PDF/X par l’imprimeur avant un tirage.</li>
+</ol>
+</section>
+<section id="video" aria-labelledby="video-titre"><h1 id="video-titre">Vidéo, son et animation</h1>
+<p>Audit documentaire du 15 décembre 2026 pour Windows. Les liens renvoient aux projets et à leurs manuels. Les dispositions proposées restent à essayer sur des projets de travail.</p>
+<p><strong>Commencer par Kdenlive et Audacity 4.</strong> Ils couvrent le montage et le son avec des espaces de travail personnalisables. Ajouter Blender pour les plans en 3D, Natron pour les incrustations et HandBrake pour produire plusieurs versions d’une vidéo. Pour une simple coupe ou un export unique, Kdenlive suffit.</p>
+<h2 id="video-choisir-selon-le-travail-a-realiser">Choisir selon le travail à réaliser</h2>
+<table class="cols-4">
+<thead>
+<tr>
+<th scope="col">Outil Adobe</th>
+<th scope="col">Logiciel libre sous Windows</th>
+<th scope="col">Ce que l’on peut faire</th>
+<th scope="col">Point à vérifier avant de migrer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Outil Adobe">Premiere Pro / Premiere</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://apps.kde.org/kdenlive/" target="_blank" rel="noopener noreferrer">Kdenlive</a> · GPL 3</td>
+<td data-label="Ce que l’on peut faire">Monter en multipiste, sous-titrer et organiser des <a href="https://docs.kdenlive.org/en/getting_started/introduction.html" target="_blank" rel="noopener noreferrer">séquences imbriquées</a>.</td>
+<td data-label="Point à vérifier avant de migrer">Si la version de <a href="https://helpx.adobe.com/fr/premiere/desktop/whats-new/release-notes.html" target="_blank" rel="noopener noreferrer">Premiere</a> permet l’export OpenTimelineIO, importer le fichier <code>.otio</code> et conserver les médias. <a href="https://docs.kdenlive.org/en/user_interface/menu/file_menu.html" target="_blank" rel="noopener noreferrer">Kdenlive</a> reprend pistes, plans et marqueurs. Vérifier la résolution, les effets et les transitions. Conserver le <code>.prproj</code> original.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Premiere Rush</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://shotcut.org/FAQ/" target="_blank" rel="noopener noreferrer">Shotcut</a> · GPL 3</td>
+<td data-label="Ce que l’on peut faire">Monter des vidéos courtes sur PC. Réutiliser Kdenlive si déjà installé.</td>
+<td data-label="Point à vérifier avant de migrer"><a href="https://helpx.adobe.com/fr/premiere-rush/premiere-rush-discontinuation.html" target="_blank" rel="noopener noreferrer">Adobe a mis fin à l’assistance le 30 septembre 2026</a>. Sauvegarder les rushes et une vidéo de référence tant que le projet s’ouvre. Le montage mobile synchronisé reste à remplacer séparément.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">After Effects</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://github.com/NatronGitHub/Natron" target="_blank" rel="noopener noreferrer">Natron</a> (source GPL 2+, paquets officiels GPL 3) et <a href="https://github.com/blender/blender" target="_blank" rel="noopener noreferrer">Blender</a> · GPL 3</td>
+<td data-label="Ce que l’on peut faire">Combiner les images dans Natron. Utiliser Blender pour le <a href="https://www.blender.org/features/vfx/" target="_blank" rel="noopener noreferrer">suivi de caméra et les effets 3D</a>.</td>
+<td data-label="Point à vérifier avant de migrer">Exporter de préférence chaque élément animé en <a href="https://helpx.adobe.com/fr/after-effects/desktop/render-and-export/render-and-export-images/rendering-exporting-still-images-still.html" target="_blank" rel="noopener noreferrer">séquence PNG</a> avec transparence si nécessaire. Les images conservent le rendu. Les expressions, calques du <code>.aep</code> et effets restent à reconstruire. Le graphe de nœuds de Natron demande un apprentissage.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Media Encoder</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://github.com/HandBrake/HandBrake" target="_blank" rel="noopener noreferrer">HandBrake</a> · GPL 2 et <a href="https://ffmpeg.org/ffmpeg.html#Streamcopy" target="_blank" rel="noopener noreferrer">FFmpeg</a> · LGPL ou GPL</td>
+<td data-label="Ce que l’on peut faire">Préparer une <a href="https://handbrake.fr/docs/en/latest/advanced/queue.html" target="_blank" rel="noopener noreferrer">file d’encodage</a> vers <a href="https://handbrake.fr/features.php" target="_blank" rel="noopener noreferrer">MP4, MKV ou WebM</a>. Avec FFmpeg, copier les flux compatibles sans réencodage.</td>
+<td data-label="Point à vérifier avant de migrer">Effectuer d’abord le rendu du montage dans son éditeur. Cette étape remplace l’envoi direct d’une composition via Dynamic Link. Vérifier la <a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener noreferrer">licence de la compilation FFmpeg</a> selon les composants. Les <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">binaires Windows</a> proviennent de tiers.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Audition</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://github.com/audacity/audacity" target="_blank" rel="noopener noreferrer">Audacity 4</a> · GPL 3</td>
+<td data-label="Ce que l’on peut faire">Enregistrer, couper et mixer voix et musique.</td>
+<td data-label="Point à vérifier avant de migrer">Dans <a href="https://helpx.adobe.com/fr/audition/desktop/saving-and-exporting/saving-exporting-files1.html" target="_blank" rel="noopener noreferrer">Audition</a>, exporter chaque piste en WAV depuis le même instant de départ, plus un mixage témoin. Recréer les automations nécessaires. Conserver la session <code>.sesx</code> et ses sources. Audacity 4 enregistre en <a href="https://www.audacityteam.org/changelog/4.0.0/" target="_blank" rel="noopener noreferrer"><code>.aup4</code></a>.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe"><a href="https://helpx.adobe.com/fr/podcast/adobe-podcast-faq.html" target="_blank" rel="noopener noreferrer">Adobe Podcast</a></td>
+<td data-label="Logiciel libre sous Windows">Audacity 4</td>
+<td data-label="Ce que l’on peut faire">Enregistrer et nettoyer la voix localement. Prélever quelques secondes de bruit seul avant la <a href="https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/" target="_blank" rel="noopener noreferrer">réduction de bruit</a>.</td>
+<td data-label="Point à vérifier avant de migrer">Bon candidat pour un souffle constant. L’enregistrement à distance avec invités, la transcription et la restauration vocale automatique demandent d’autres outils.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe"><a href="https://helpx.adobe.com/fr/animate/desktop/kb/maintenance-mode.html" target="_blank" rel="noopener noreferrer">Animate</a>, en maintenance</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://www.synfig.org/" target="_blank" rel="noopener noreferrer">Synfig Studio</a> · GPL 3 et <a href="https://opentoonz.github.io/e/" target="_blank" rel="noopener noreferrer">OpenToonz</a> · BSD à 3 clauses</td>
+<td data-label="Ce que l’on peut faire">Interpoler des formes vectorielles et animer un squelette dans Synfig. Dessiner image par image dans OpenToonz.</td>
+<td data-label="Point à vérifier avant de migrer">Préparer les éléments séparément et archiver le <code>.fla</code>. Pour un film, livrer une séquence d’images. Pour une création interactive, prévoir de réécrire les interactions et les scripts.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Character Animator</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://github.com/Inochi2D/inochi-creator" target="_blank" rel="noopener noreferrer">Inochi Creator</a> et <a href="https://github.com/Inochi2D/inochi-session" target="_blank" rel="noopener noreferrer">Inochi Session</a> (BSD à 2 clauses), OpenToonz et Rhubarb (<a href="https://github.com/DanielSWolf/rhubarb-lip-sync/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT</a>)</td>
+<td data-label="Ce que l’on peut faire">Animer en direct avec Inochi2D ou <a href="https://opentoonz.readthedocs.io/en/latest/using_rhubarb_with_opentoonz.html" target="_blank" rel="noopener noreferrer">synchroniser les lèvres dans OpenToonz avec Rhubarb</a> sur une voix déjà enregistrée.</td>
+<td data-label="Point à vérifier avant de migrer">Recréer les articulations de la marionnette au format Inochi2D et vérifier le suivi du visage sur le poste. Pour le français, essayer le <a href="https://github.com/DanielSWolf/rhubarb-lip-sync" target="_blank" rel="noopener noreferrer">mode phonétique de Rhubarb</a> et contrôler manuellement les positions de bouche.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Frame.io</td>
+<td data-label="Logiciel libre sous Windows"><a href="https://github.com/elonen/clapshot" target="_blank" rel="noopener noreferrer">Clapshot</a> · GPL 2</td>
+<td data-label="Ce que l’on peut faire">Visionner une vidéo en synchronisation avec les collaborateurs et partager des annotations.</td>
+<td data-label="Point à vérifier avant de migrer">Le navigateur du poste Windows donne accès à un serveur à héberger et administrer. Tester avec une vidéo courte et vérifier les accès avant tout partage. Cette option est distincte des applications de bureau.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pour animer un titre ou un logo</strong>, <a href="https://apps.kde.org/glaxnimate/" target="_blank" rel="noopener noreferrer">Glaxnimate</a> (GPL 3 ou ultérieure) permet de dessiner en vectoriel directement sur une image de référence du montage. Son <a href="https://docs.kdenlive.org/en/titles_and_graphics/graphics_and_animations/glaxnimate.html" target="_blank" rel="noopener noreferrer">intégration à Kdenlive</a> facilite les ajustements sans rendre une vidéo à chaque modification.</p>
+<h2 id="video-retrouver-les-reperes-visuels">Retrouver les repères visuels</h2>
+<p>Les réglages ci-dessous sont des possibilités natives. Conserver l’espace d’origine et enregistrer chaque nouvelle disposition sous un nom distinct pour pouvoir revenir en arrière.</p>
+<table class="cols-3">
+<thead>
+<tr>
+<th scope="col">Application</th>
+<th scope="col">Réglage conseillé</th>
+<th scope="col">Limite pratique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Application">Kdenlive</td>
+<td data-label="Réglage conseillé">Choisir une <a href="https://docs.kdenlive.org/en/user_interface/menu/settings_menu/themes.html" target="_blank" rel="noopener noreferrer">palette sombre</a>. Placer les moniteurs source et programme côte à côte en haut, le chutier en bas à gauche et la chronologie à droite. <a href="https://docs.kdenlive.org/en/user_interface/customizing_interface.html" target="_blank" rel="noopener noreferrer">Enregistrer la disposition</a> sous « Montage ».</td>
+<td data-label="Limite pratique">Les <a href="https://docs.kdenlive.org/en/user_interface/shortcuts.html" target="_blank" rel="noopener noreferrer">raccourcis</a> J, K, L et les points d’entrée et de sortie I, O sont déjà disponibles. Vérifier les conflits avant de réaffecter V, qui sert à l’insertion.</td>
+</tr>
+<tr>
+<td data-label="Application">Audacity 4</td>
+<td data-label="Réglage conseillé">Dans <a href="https://www.audacityteam.org/manual/preferences/appearance/" target="_blank" rel="noopener noreferrer">Préférences → Apparence</a>, choisir le thème sombre et un accent contrasté. Regrouper les pistes au centre et garder les niveaux visibles. Sauvegarder un espace « Son ».</td>
+<td data-label="Limite pratique">La <a href="https://www.audacityteam.org/changelog/4.0.0/" target="_blank" rel="noopener noreferrer">version 4</a> a changé de technologie d’interface. Les thèmes personnalisés de la version 3 nécessitent une adaptation.</td>
+</tr>
+<tr>
+<td data-label="Application">Blender et Natron</td>
+<td data-label="Réglage conseillé">Importer une <a href="https://docs.blender.org/manual/en/latest/editors/preferences/themes.html" target="_blank" rel="noopener noreferrer">palette XML dans Blender</a>. Dans Natron, placer la prévisualisation en haut, les propriétés à droite, le graphe et les courbes en bas. <a href="https://natron.readthedocs.io/en/rb-2.6/guide/getstarted-environment-menus.html" target="_blank" rel="noopener noreferrer">Exporter la disposition en <code>.nl</code></a>.</td>
+<td data-label="Limite pratique">La palette modifie les couleurs de l’interface. La disposition des éditeurs se règle à part.</td>
+</tr>
+<tr>
+<td data-label="Application">OpenToonz et Synfig</td>
+<td data-label="Réglage conseillé">Dans <a href="https://opentoonz.readthedocs.io/en/latest/interface_overview.html#customizing-the-interface-appearance" target="_blank" rel="noopener noreferrer">OpenToonz</a>, choisir le thème sombre et la chronologie horizontale. Dans Synfig, regrouper les <a href="https://wiki.synfig.org/Panel" target="_blank" rel="noopener noreferrer">panneaux</a> autour de la toile et activer le <a href="https://www.wiki.synfig.org/Setup_Dialog" target="_blank" rel="noopener noreferrer">thème sombre</a> si disponible.</td>
+<td data-label="Limite pratique">OpenToonz permet une personnalisation plus poussée par fichiers QSS et images. Créer une copie du dossier de style, puis donner le même nom au dossier et au fichier QSS.</td>
+</tr>
+<tr>
+<td data-label="Application">Shotcut et HandBrake</td>
+<td data-label="Réglage conseillé"><a href="https://shotcut.org/features/" target="_blank" rel="noopener noreferrer">Shotcut</a> permet de sauvegarder une disposition réduite et de choisir un thème sombre. Dans HandBrake, privilégier les <a href="https://handbrake.fr/docs/en/latest/technical/official-presets.html" target="_blank" rel="noopener noreferrer">préréglages</a> de sortie et le thème fourni par la <a href="https://github.com/HandBrake/HandBrake/blob/master/win/CS/HandBrakeWPF/ViewModels/OptionsViewModel.cs" target="_blank" rel="noopener noreferrer">version Windows</a>.</td>
+<td data-label="Limite pratique">FFmpeg et Rhubarb s’exécutent en ligne de commande. L’interface à personnaliser est celle de l’application qui les appelle.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="video-essai-a-mener-avant-une-migration">Essai à mener avant une migration</h2>
+<ol>
+<li>Construire une séquence de 30 secondes avec deux pistes vidéo, une voix, une musique, un titre transparent, un fondu et un marqueur. Noter la cadence et exporter un témoin depuis l’outil d’origine.</li>
+<li>Reprendre le montage dans Kdenlive, importer les WAV et ajouter le titre comme <a href="https://docs.kdenlive.org/en/project_and_asset_management/project_bin/image_sequence.html" target="_blank" rel="noopener noreferrer">séquence d’images</a>. Comparer les coupes, le fondu, la transparence et la synchronisation avec le témoin.</li>
+<li>Enregistrer et rouvrir le projet. Produire un fichier de qualité élevée avec les <a href="https://docs.kdenlive.org/en/exporting/render.html" target="_blank" rel="noopener noreferrer">profils de rendu</a>, puis une copie MP4 de diffusion. Lire les deux jusqu’à la dernière image et vérifier la présence de toutes les pistes utiles.</li>
+</ol>
+</section>
+<section id="complements" aria-labelledby="complements-titre"><h1 id="complements-titre">3D, création web, IA et services</h1>
+<p>Audit documentaire du 15 décembre 2026 pour Windows. Les réglages ci-dessous sont des pistes à essayer sur des copies de projets. Les services web nécessitent un navigateur et parfois un serveur à administrer.</p>
+<p><strong>Premier choix</strong> — Réunir la sculpture, la mise en scène et le rendu dans Blender. Ajouter Material Maker pour les textures et Phoenix Code pour le web. Pour une équipe qui conçoit des interfaces, proposer Penpot dans le navigateur. Réserver la génération locale d’images aux postes dont la carte graphique a été testée.</p>
+<h2 id="complements-du-materiau-au-rendu-3d">Du matériau au rendu 3D</h2>
+<p>Adobe commercialise <a href="https://www.adobe.com/fr/creativecloud/3d-ar.html" target="_blank" rel="noopener noreferrer">Substance 3D</a> séparément de Creative Cloud. Deux applications libres sous Windows couvrent une grande partie de ce parcours, <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">Blender</a> sous <a href="https://www.blender.org/about/" target="_blank" rel="noopener noreferrer">GNU GPL</a> et <a href="https://github.com/RodZill4/material-maker" target="_blank" rel="noopener noreferrer">Material Maker</a> sous MIT.</p>
+<table class="cols-4">
+<thead>
+<tr>
+<th scope="col">Outil Adobe</th>
+<th scope="col">Logiciel ou ressource</th>
+<th scope="col">Travail réalisable</th>
+<th scope="col">Point à vérifier avant de migrer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Outil Adobe">Substance 3D Painter</td>
+<td data-label="Logiciel ou ressource">Material Maker, puis Blender</td>
+<td data-label="Travail réalisable">Peindre directement sur le modèle. Enregistrer le projet de peinture en <code>.mmpp</code> et <a href="https://rodzill4.github.io/material-maker/doc/user_interface_main_menu.html" target="_blank" rel="noopener noreferrer">exporter les textures en PNG</a>.</td>
+<td data-label="Point à vérifier avant de migrer">Les textures seules ne conservent ni les masques ni les calques du projet SPP. Garder le maillage et ses coordonnées UV.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Substance 3D Designer</td>
+<td data-label="Logiciel ou ressource"><a href="https://materialmaker.org/" target="_blank" rel="noopener noreferrer">Material Maker</a></td>
+<td data-label="Travail réalisable">Créer des matériaux procéduraux par graphes et visualiser le relief, les reflets et la couleur.</td>
+<td data-label="Point à vérifier avant de migrer">Refaire les nœuds utiles. Une sortie en images fige les réglages des fichiers SBS et SBSAR.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Substance 3D Sampler</td>
+<td data-label="Logiciel ou ressource"><a href="https://boundingboxsoftware.com/materialize/" target="_blank" rel="noopener noreferrer">Materialize</a> · GPL 3</td>
+<td data-label="Travail réalisable">Déduire d’une photo des cartes de hauteur, de normales et d’occlusion. Rendre un motif répétable.</td>
+<td data-label="Point à vérifier avant de migrer">Contrôler les raccords et le relief sous plusieurs éclairages. Cet outil spécialisé repose sur Unity et couvre seulement la création de textures planes.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Substance 3D Modeler</td>
+<td data-label="Logiciel ou ressource"><a href="https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/" target="_blank" rel="noopener noreferrer">Blender, mode Sculpture</a></td>
+<td data-label="Travail réalisable">Modeler et affiner des volumes au bureau.</td>
+<td data-label="Point à vérifier avant de migrer">Le <a href="https://helpx.adobe.com/substance-3d-modeler/desktop/export-mode/export-settings-by-application.html" target="_blank" rel="noopener noreferrer">préréglage Blender de Modeler</a> produit un FBX triangulé. Vérifier l’échelle. Le travail au casque demande un essai distinct.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe"><a href="https://helpx.adobe.com/substance-3d-stager/desktop/getting-started/supported-formats/import-export-formats.html" target="_blank" rel="noopener noreferrer">Substance 3D Stager</a> et <a href="https://helpx.adobe.com/dimension/desktop/home/supported-formats/import-export-formats.html" target="_blank" rel="noopener noreferrer">Dimension</a></td>
+<td data-label="Logiciel ou ressource">Blender</td>
+<td data-label="Travail réalisable">Composer une scène, placer caméras et éclairages, rendre une image produit.</td>
+<td data-label="Point à vérifier avant de migrer">Passer par <a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html" target="_blank" rel="noopener noreferrer">GLB ou glTF</a>. Ces deux outils Adobe ne permettent pas d’exporter les lumières individuellement. Conserver un rendu de référence pour les recréer.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe"><a href="https://helpx.adobe.com/substance-3d-viewer/desktop/getting-started/substance-3d-viewer-decomission.html" target="_blank" rel="noopener noreferrer">Substance 3D Viewer, bêta retirée</a></td>
+<td data-label="Logiciel ou ressource"><a href="https://f3d.app/download/" target="_blank" rel="noopener noreferrer">F3D pour Windows</a> · <a href="https://github.com/f3d-app/f3d" target="_blank" rel="noopener noreferrer">BSD à 3 clauses</a></td>
+<td data-label="Travail réalisable">Ouvrir rapidement un modèle glTF, OBJ, FBX ou USD, vérifier les animations.</td>
+<td data-label="Point à vérifier avant de migrer">Visionneuse autonome. Le lien dynamique avec Photoshop reste hors périmètre.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Substance 3D Assets</td>
+<td data-label="Logiciel ou ressource"><a href="https://polyhaven.com/license" target="_blank" rel="noopener noreferrer">Poly Haven</a> · ressources CC0</td>
+<td data-label="Travail réalisable">Télécharger des textures, des modèles et des panoramas HDR pour éclairer une scène.</td>
+<td data-label="Point à vérifier avant de migrer">La licence couvre les ressources indiquées. Les images de présentation et l’accès automatisé au site suivent d’autres conditions.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Essai conseillé</strong> — Prendre un objet dont le relief est asymétrique. Comparer les rendus sous une lumière rasante. Si les bosses semblent creuses, contrôler la convention de la <a href="https://docs.blender.org/manual/en/5.2/render/shader_nodes/displacement/normal_map.html" target="_blank" rel="noopener noreferrer">carte de normales dans Blender</a>, qui attend par défaut le format OpenGL et des données sans correction colorimétrique.</p>
+<h2 id="complements-web-maquettes-et-communication">Web, maquettes et communication</h2>
+<table class="cols-4">
+<thead>
+<tr>
+<th scope="col">Outil Adobe</th>
+<th scope="col">Choix libre</th>
+<th scope="col">Usage et conditions de déploiement</th>
+<th scope="col">Limite pratique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Outil Adobe"><a href="https://helpx.adobe.com/uk/support/xd.html" target="_blank" rel="noopener noreferrer">XD, en maintenance</a></td>
+<td data-label="Choix libre"><a href="https://github.com/penpot/penpot" target="_blank" rel="noopener noreferrer">Penpot</a> · MPL 2.0</td>
+<td data-label="Usage et conditions de déploiement">Créer des maquettes et des <a href="https://help.penpot.app/user-guide/prototyping-testing/prototyping/" target="_blank" rel="noopener noreferrer">prototypes interactifs</a>, dans le <a href="https://help.penpot.app/user-guide/first-steps/cloud-selfhost/" target="_blank" rel="noopener noreferrer">service en ligne ou sur son propre serveur</a>.</td>
+<td data-label="Limite pratique"><a href="https://helpx.adobe.com/xd/desktop/share-export-and-review/export-design-assets.html" target="_blank" rel="noopener noreferrer">Exporter les éléments de XD</a> en SVG ou PNG. Recréer composants, liens et transitions.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Dreamweaver</td>
+<td data-label="Choix libre"><a href="https://github.com/phcode-dev/phoenix-desktop" target="_blank" rel="noopener noreferrer">Phoenix Code pour Windows</a> · <a href="https://github.com/phcode-dev/phoenix" target="_blank" rel="noopener noreferrer">AGPL 3</a></td>
+<td data-label="Usage et conditions de déploiement">Modifier HTML, CSS et JavaScript avec <a href="https://docs.phcode.dev/docs/Features/Live%20Preview" target="_blank" rel="noopener noreferrer">aperçu en direct</a>.</td>
+<td data-label="Limite pratique">Ouvrir le dossier du site. Tester les chemins relatifs et traiter séparément les modèles DWT et la publication sur le serveur.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Adobe Express</td>
+<td data-label="Choix libre"><a href="https://github.com/hyscaler/HyCanvas" target="_blank" rel="noopener noreferrer">HyCanvas</a> · AGPL 3</td>
+<td data-label="Usage et conditions de déploiement">Créer affiches, présentations et formats sociaux en équipe. Interface web, service Windows avec PostgreSQL ou déploiement Docker.</td>
+<td data-label="Limite pratique">Évaluer d’abord un projet HYC et les sorties PNG, PDF et MP4. Reconstituer les modèles de marque. Pour une affiche hors ligne, Inkscape suffit souvent.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Adobe Color et Capture</td>
+<td data-label="Choix libre"><a href="https://www.gimp.org/docs/userfaq.html" target="_blank" rel="noopener noreferrer">GIMP 3</a> · GPL 3+</td>
+<td data-label="Usage et conditions de déploiement"><a href="https://docs.gimp.org/3.2/fr/gimp-palette-dialog.html" target="_blank" rel="noopener noreferrer">Extraire une palette</a> depuis une photo ou importer les nuanciers ASE, ACO et ACB.</td>
+<td data-label="Limite pratique">Couverture partielle de Capture. La détection des polices et la bibliothèque mobile restent à part.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe"><a href="https://helpx.adobe.com/fr/aero/aero-end-of-support-faq.html" target="_blank" rel="noopener noreferrer">Aero, arrêté</a></td>
+<td data-label="Choix libre"><a href="https://github.com/google/model-viewer" target="_blank" rel="noopener noreferrer">model-viewer</a> · Apache 2.0</td>
+<td data-label="Usage et conditions de déploiement">Insérer un modèle 3D dans une page web et proposer la réalité augmentée sur appareil compatible.</td>
+<td data-label="Limite pratique">Composant à intégrer au code du site. Il faut disposer du modèle source et recréer les interactions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="complements-firefly-et-remplissage-generatif">Firefly et remplissage génératif</h2>
+<p>Pour la retouche d’image, essayer <a href="https://github.com/Acly/krita-ai-diffusion" target="_blank" rel="noopener noreferrer">Generative AI for Krita</a> avec <a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI</a>, deux projets sous GPL 3. L’extension ajoute un panneau dans Krita pour compléter une sélection ou étendre une image. Pour rester en local, choisir le serveur du poste et un traitement sans appels à des fournisseurs externes. Le projet recommande au moins 6 Go de mémoire vidéo sur NVIDIA. Certains modèles demandent davantage.</p>
+<p><strong>Vérifier séparément le modèle</strong> — Les poids de <a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell" target="_blank" rel="noopener noreferrer">FLUX.1 schnell</a>, par exemple, sont publiés sous Apache 2.0. Pour chaque chaîne de génération, relever aussi les licences des encodeurs et modules additionnels. Tester un grand document et mesurer le temps et la mémoire avant d’envisager une installation générale. Cet essai couvre l’image fixe. Les fonctions <a href="https://helpx.adobe.com/firefly/web/unified-generation-and-editing-experience/generate-and-edit-content.html" target="_blank" rel="noopener noreferrer">vidéo de Firefly</a> exigent une évaluation distincte.</p>
+<h2 id="complements-ressources-partage-et-publication">Ressources, partage et publication</h2>
+<table class="cols-3">
+<thead>
+<tr>
+<th scope="col">Service Adobe</th>
+<th scope="col">Option libre</th>
+<th scope="col">Ce qui change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Service Adobe">Adobe Fonts</td>
+<td data-label="Option libre"><a href="https://github.com/google/fonts" target="_blank" rel="noopener noreferrer">Google Fonts</a> et <a href="https://github.com/adobe-fonts/source-sans" target="_blank" rel="noopener noreferrer">Source Sans 3</a> d’Adobe sous OFL 1.1</td>
+<td data-label="Ce qui change">Installer localement les familles retenues, conserver leur licence et contrôler les retours à la ligne après substitution. Source Sans 3 convient aux libellés d’interface.</td>
+</tr>
+<tr>
+<td data-label="Service Adobe">Adobe Stock</td>
+<td data-label="Option libre"><a href="https://github.com/WordPress/openverse" target="_blank" rel="noopener noreferrer">Openverse</a> · moteur MIT</td>
+<td data-label="Ce qui change">Rechercher images et sons. <a href="https://docs.openverse.org/terms_of_service" target="_blank" rel="noopener noreferrer">Vérifier à la source</a> les droits de chaque média, le crédit demandé et les restrictions éventuelles.</td>
+</tr>
+<tr>
+<td data-label="Service Adobe">Portfolio</td>
+<td data-label="Option libre"><a href="https://github.com/gohugoio/hugo" target="_blank" rel="noopener noreferrer">Hugo</a> · Apache 2.0</td>
+<td data-label="Ce qui change">Générer un site statique <a href="https://gohugo.io/installation/windows/" target="_blank" rel="noopener noreferrer">sous Windows</a>. Choisir un thème et un hébergement, vérifier séparément la licence du thème.</td>
+</tr>
+<tr>
+<td data-label="Service Adobe">Behance</td>
+<td data-label="Option libre"><a href="https://github.com/pixelfed/pixelfed" target="_blank" rel="noopener noreferrer">Pixelfed</a> · AGPL 3</td>
+<td data-label="Ce qui change">Partager ses images sur une instance du réseau fédéré. Il faut reconstruire son audience et sa galerie.</td>
+</tr>
+<tr>
+<td data-label="Service Adobe">Bibliothèques Creative Cloud et partage</td>
+<td data-label="Option libre"><a href="https://github.com/nextcloud/desktop" target="_blank" rel="noopener noreferrer">Nextcloud pour Windows</a> · GPL 2+ et <a href="https://github.com/nextcloud/server" target="_blank" rel="noopener noreferrer">serveur</a> · AGPL 3</td>
+<td data-label="Ce qui change">Synchroniser un dossier de SVG, nuanciers et modèles avec un serveur choisi. Les liens dynamiques et les mises à jour automatiques des composants Adobe ne suivent pas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="complements-personnalisation-a-privilegier">Personnalisation à privilégier</h2>
+<ol>
+<li><strong>Blender</strong> — Dans les <a href="https://docs.blender.org/manual/en/latest/editors/preferences/themes.html" target="_blank" rel="noopener noreferrer">préférences de thème</a>, importer un préréglage XML gris foncé. Dupliquer les <a href="https://docs.blender.org/manual/en/latest/interface/window_system/workspaces.html" target="_blank" rel="noopener noreferrer">espaces de travail</a> pour séparer peinture, sculpture et rendu. Laisser le modèle au centre, les outils à gauche et les propriétés à droite.</li>
+<li><strong>Material Maker et F3D</strong> — Dans le <a href="https://rodzill4.github.io/material-maker/doc/user_interface_main_menu.html" target="_blank" rel="noopener noreferrer">menu View</a> de Material Maker, choisir le thème et les panneaux visibles. Dans F3D, régler le <a href="https://f3d.app/docs/user/OPTIONS/" target="_blank" rel="noopener noreferrer">fond de fenêtre</a> sur un gris neutre.</li>
+<li><strong>Phoenix Code et Penpot</strong> — Dans Phoenix Code, utiliser <a href="https://docs.phcode.dev/docs/extensions" target="_blank" rel="noopener noreferrer">View → Themes</a> avec l’aperçu à côté du code. Pour Penpot, garder l’<a href="https://help.penpot.app/user-guide/account-teams/your-account/" target="_blank" rel="noopener noreferrer">interface sombre</a> du compte. Les couleurs de l’interface et celles de la maquette restent indépendantes.</li>
+<li><strong>ComfyUI</strong> — Conserver un panneau simple dans Krita pour un usage courant. Pour l’éditeur de graphes, ComfyUI accepte des <a href="https://docs.comfy.org/interface/appearance" target="_blank" rel="noopener noreferrer">palettes JSON et une feuille de style locale</a>.</li>
+</ol>
+</section>
+<section id="documents" aria-labelledby="documents-titre"><h1 id="documents-titre">PDF, numérisation et signature</h1>
+<p>Pour annoter et assembler des PDF sur un PC, commencer avec <strong>Okular et PDFsam Basic</strong>. Ajouter NAPS2 pour le scanner et réutiliser LibreOffice Draw pour des retouches ponctuelles. L’envoi pour signature implique un service distinct.</p>
+<table class="cols-4">
+<thead>
+<tr>
+<th scope="col">Outil Adobe</th>
+<th scope="col">Choix libre</th>
+<th scope="col">Usage sous Windows</th>
+<th scope="col">Limite et repère d’interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Outil Adobe">Acrobat Reader</td>
+<td data-label="Choix libre"><a href="https://okular.kde.org/fr/" target="_blank" rel="noopener noreferrer">Okular</a> · <a href="https://apps.kde.org/fr/okular/" target="_blank" rel="noopener noreferrer">GPL 2+</a></td>
+<td data-label="Usage sous Windows">Lire, surligner et annoter. Contrôler les signatures PDF intégrées.</td>
+<td data-label="Limite et repère d’interface">Afficher les vignettes à gauche et la barre d’annotations en haut. Vérifier les formulaires dynamiques dans le logiciel exigé par le destinataire.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Acrobat Pro · pages</td>
+<td data-label="Choix libre"><a href="https://pdfsam.org/pdfsam-basic/" target="_blank" rel="noopener noreferrer">PDFsam Basic</a> · AGPL</td>
+<td data-label="Usage sous Windows">Réunir, extraire, faire pivoter et scinder les pages en local.</td>
+<td data-label="Limite et repère d’interface">Choisir le module par opération. Les offres Visual et Enhanced sont distinctes de Basic. Tester les signets, le sens et l’ordre des pages.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Acrobat Pro · corrections</td>
+<td data-label="Choix libre"><a href="https://books.libreoffice.org/en/GS71/GS7110-PrintExportEmailSign.html" target="_blank" rel="noopener noreferrer">LibreOffice Draw</a> · <a href="https://www.libreoffice.org/about-us/licenses/" target="_blank" rel="noopener noreferrer">MPL 2.0</a></td>
+<td data-label="Usage sous Windows">Importer un PDF simple, corriger un bloc, exporter une nouvelle copie. Si DEYOffice est déjà opérationnel, ouvrir son module Draw pour garder son ruban.</td>
+<td data-label="Limite et repère d’interface">Placer les propriétés à droite. Des lignes peuvent devenir des objets distincts et les polices changer. Un rectangle sur du texte ne constitue pas un caviardage.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Acrobat Export PDF</td>
+<td data-label="Choix libre"><a href="https://help.libreoffice.org/latest/fr/text/shared/guide/convertfilters.html" target="_blank" rel="noopener noreferrer">LibreOffice</a> et NAPS2</td>
+<td data-label="Usage sous Windows">Récupérer du texte ou des éléments graphiques et reconstruire le document modifiable dans Writer.</td>
+<td data-label="Limite et repère d’interface">Pour obtenir un DOCX ou un XLSX fidèle, rechercher d’abord la source bureautique. Prévoir une reprise des colonnes et des tableaux.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Adobe Scan · reconnaissance de texte</td>
+<td data-label="Choix libre"><a href="https://www.naps2.com/" target="_blank" rel="noopener noreferrer">NAPS2</a> · <a href="https://github.com/cyanfish/naps2" target="_blank" rel="noopener noreferrer">GPL 2+</a></td>
+<td data-label="Usage sous Windows">Numériser ou importer une image, ordonner les pages et appliquer la <a href="https://www.naps2.com/doc/ocr" target="_blank" rel="noopener noreferrer">reconnaissance de texte</a> en français pour créer un PDF interrogeable.</td>
+<td data-label="Limite et repère d’interface">Enregistrer un profil par scanner. Télécharger la langue si nécessaire. Vérifier les accents et les nombres. Le parcours décrit se déroule sur PC.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Acrobat Sign · suivi des demandes</td>
+<td data-label="Choix libre"><a href="https://github.com/docusealco/docuseal" target="_blank" rel="noopener noreferrer">DocuSeal, édition communautaire</a> · <a href="https://github.com/docusealco/docuseal/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">AGPL 3</a></td>
+<td data-label="Usage sous Windows">Préparer les champs, inviter des signataires et suivre les réponses dans un navigateur relié à un serveur.</td>
+<td data-label="Limite et repère d’interface">Hébergement, courriel et gestion des accès à organiser. Vérifier les fonctions de l’édition choisie, les exigences d’identité et de preuve de chaque destinataire.</td>
+</tr>
+<tr>
+<td data-label="Outil Adobe">Document Cloud et envoi de liens</td>
+<td data-label="Choix libre"><a href="https://github.com/nextcloud/server" target="_blank" rel="noopener noreferrer">Nextcloud</a> · AGPL 3</td>
+<td data-label="Usage sous Windows">Déposer une copie validée, partager un lien et gérer les accès depuis un serveur choisi.</td>
+<td data-label="Limite et repère d’interface">L’historique des révisions et des demandes Adobe reste à archiver séparément.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="documents-essai-avant-adoption">Essai avant adoption</h2>
+<p>Prendre une facture scannée sans information sensible et deux pages créées dans Writer. Reconnaître la facture, assembler les trois pages, ouvrir le résultat dans Okular et rechercher un montant. Ajouter une note et rouvrir le PDF dans un deuxième lecteur. Comparer à l’original à 100 % et à l’impression. Conserver à part tout original déjà signé.</p>
+<p><strong>Décision pour le thème</strong> — Laisser la feuille et les couleurs d’impression intactes. L’accueil commun regroupe ces outils sous « Documents PDF ». Leurs barres de commandes restent natives. L’exécutable Draw lancé directement utilise le profil LibreOffice habituel.</p>
+</section>
+
+ </main>
+</div>
+<script>
+(() => {
+  const query = document.querySelector('#query');
+  const clear = document.querySelector('#clear');
+  const summary = document.querySelector('output');
+  const empty = document.querySelector('#empty');
+  const nav = document.querySelector('nav');
+  const offset = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--offset'));
+  const printHeading = document.querySelector('#printed');
+  const normalize = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/œ/g,'oe');
+  const chapters = [...document.querySelectorAll('main section')].map(section => {
+    const link = nav.querySelector('a[href="#' + section.id + '"]');
+    const items = [];
+    let subject = '';
+    for (const entry of section.children) {
+      if (entry.matches('h1,h2,h3')) {
+        subject = entry.matches('h1') ? '' : entry.textContent;
+        continue;
+      }
+      const entries = entry.matches('table,ul,ol') ? entry.querySelectorAll('tbody tr, :scope > li') : [entry];
+      for (const el of entries) items.push({el, text:normalize(subject + ' ' + el.textContent)});
+    }
+    const groups = [...section.querySelectorAll('table, :scope > ol, :scope > ul')];
+    const titles = [...section.querySelectorAll('h2,h3')].reverse();
+    return {section,link,items,groups,titles};
+  });
+  function current() {
+    const visible = chapters.filter(c => !c.section.hidden);
+    const boundary = offset() + 16;
+    let active = visible[0];
+    for (const c of visible) if (c.section.getBoundingClientRect().top <= boundary) active = c;
+    for (const c of chapters) {
+      if (c === active) c.link.setAttribute('aria-current','location');
+      else c.link.removeAttribute('aria-current');
+    }
+  }
+  function filter() {
+    const value = query.value.trim();
+    const terms = normalize(value).split(/\s+/);
+    let count = 0;
+    for (const {section,link,items,groups,titles} of chapters) {
+      let found = 0;
+      for (const {el,text} of items) {
+        el.hidden = !terms.every(term => text.includes(term));
+        if (!el.hidden) found++;
+      }
+      for (const group of groups) group.hidden = !group.querySelector('tbody tr:not([hidden]), li:not([hidden])');
+      for (const title of titles) {
+        let next = title.nextElementSibling;
+        while (next && next.hidden && !next.matches('h2,h3')) next = next.nextElementSibling;
+        title.hidden = !!value && (!next || next.matches('h2') || (title.matches('h3') && next.matches('h3')) || next.hidden);
+      }
+      section.hidden = !!value && !found;
+      if (section.hidden) {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled','true');
+      } else {
+        link.href = '#' + section.id;
+        link.removeAttribute('aria-disabled');
+      }
+      count += found;
+    }
+    clear.hidden = !query.value;
+    summary.hidden = !value;
+    summary.textContent = count + (count > 1 ? ' résultats' : ' résultat');
+    empty.hidden = !value || count > 0;
+    printHeading.textContent = document.title + (value ? ' · Recherche « ' + value + ' »' : '');
+    document.body.classList.toggle('filtered', !!value);
+    window.scrollTo(0,0);
+    current();
+  }
+  function reset() { query.value = ''; filter(); query.focus(); }
+  query.addEventListener('input',filter);
+  clear.addEventListener('click',reset);
+  empty.querySelector('button').addEventListener('click',reset);
+  document.querySelector('.brand').addEventListener('click',() => { if (query.value) reset(); });
+  document.querySelector('#print').addEventListener('click',() => window.print());
+  document.querySelector('.actions').hidden = false;
+  window.addEventListener('scroll',current,{passive:true});
+  window.addEventListener('resize',current);
+  current();
+})();
+</script>
+</body>
+</html>

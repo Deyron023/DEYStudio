@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e1c">
+  <meta name="referrer" content="no-referrer">
+  <title>DEYStudio — Votre studio créatif à la carte pour Windows</title>
+  <meta name="description" content="Téléchargez DEYStudio pour Windows x64. Choisissez parmi 18 applications libres pour le dessin, la photo, la vidéo, le son et les PDF.">
+  <link rel="canonical" href="https://deyron023.github.io/DEYStudio/">
+  <meta property="og:url" content="https://deyron023.github.io/DEYStudio/">
+  <meta property="og:title" content="DEYStudio — Votre studio créatif à la carte">
+  <meta property="og:description" content="Un lanceur gratuit pour 18 applications créatives libres, avec les thèmes Graphite et un guide des formats.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://deyron023.github.io/DEYStudio/Apercu.png">
+  <meta property="og:image:alt" content="Aperçu de DEYStudio pour Windows">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="DEYStudio.svg">
+  <link rel="preload" href="nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="haut">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-8H9v8H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15q6-1 10 1 4-2 10-1V4c-4 0-7 0-10 2v14"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.22c-3.24.71-3.93-1.37-3.93-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.21 1.78 1.21 1.04 1.78 2.73 1.27 3.4.98.11-.75.42-1.27.76-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.21 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.73 5.44-5.33 5.73.42.36.79 1.07.79 2.16v3.22c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14 4l6 6-4 9-13 2 2-13 9-4Zm0 0 2-2 6 6-2 2M4 20l6-6"/><circle cx="11.5" cy="12.5" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#haut" aria-label="DEYStudio, accueil"><img width="40" height="40" src="DEYStudio.svg" alt=""><span>DEY<b>Studio</b></span></a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#applications">Applications</a>
+        <a href="#installation">Guide</a>
+        <a href="Audit.html">Audit</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github" href="https://github.com/Deyron023/DEYStudio" aria-label="DEYStudio sur GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero-in">
+        <div class="intro">
+          <div class="platform"><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows x64<span></span>Version 0.2</div>
+          <h1 id="titre">Votre studio<br>créatif<br><em>à la carte.</em></h1>
+          <p>Du dessin au montage vidéo, choisissez parmi 18 applications libres à télécharger et à ouvrir depuis un seul lanceur en français.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe" aria-describedby="requis"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger DEYStudio</a>
+            <a class="btn secondary" href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip" aria-describedby="requis">Archive ZIP</a>
+          </div>
+          <div class="fine" id="requis">Gratuit <span>·</span> EXE non signé <span>·</span> <a href="#verification">Vérifier le fichier<svg aria-hidden="true"><use href="#i-external"/></svg></a></div>
+        </div>
+        <figure id="apercu" aria-label="Captures de DEYStudio">
+          <div class="aurora" aria-hidden="true">
+            <svg viewBox="0 0 1120 780" preserveAspectRatio="none" fill="none">
+              <defs>
+                <linearGradient id="lilas" x2="95%" y2="22%">
+                  <stop stop-color="#b5a2ff" stop-opacity="0"/><stop offset=".4" stop-color="#b9a2ff"/><stop offset="1" stop-color="#866bf0" stop-opacity=".08"/>
+                </linearGradient>
+                <linearGradient id="corail">
+                  <stop stop-color="#ffbc75" stop-opacity="0"/><stop offset=".64" stop-color="#ff967e"/><stop offset="1" stop-color="#ed7289" stop-opacity=".15"/>
+                </linearGradient>
+                <path id="glint" fill="currentColor" d="M0-12C1-3 3-1 11 0 3 1 1 3 0 12-1 3-3 1-11 0-3-1-1-3 0-12"/>
+              </defs>
+              <g id="waves" stroke-width="1"></g>
+              <g color="#cfbaff"><use href="#glint" transform="translate(203 125) scale(.88)"/><use href="#glint" transform="translate(236 109) scale(.37)"/><use href="#glint" transform="translate(899 86) scale(.55)"/></g>
+              <g color="#ffe6ab"><use href="#glint" transform="translate(976 531) scale(1.05)"/><use href="#glint" transform="translate(996 561) scale(.46)"/><use href="#glint" transform="translate(160 568) scale(.54)"/></g>
+            </svg>
+          </div>
+          <a id="zoom" class="screen" href="Accueil.png" aria-label="Agrandir la capture de l’accueil">
+            <img id="shot" src="Accueil.png" width="1080" height="758" fetchpriority="high" alt="La fiche Inkscape dans le lanceur DEYStudio et ses options de profil.">
+          </a>
+          <figcaption>
+            <div class="views" aria-label="Choisir la capture">
+              <a href="Accueil.png" data-view data-alt="La fiche Inkscape dans le lanceur DEYStudio et ses options de profil." aria-current="true"><svg aria-hidden="true"><use href="#i-home"/></svg>Accueil</a>
+              <a href="Telechargements.png" data-view data-alt="La sélection des logiciels dans l’onglet Téléchargements de DEYStudio."><svg aria-hidden="true"><use href="#i-download"/></svg>Téléchargements</a>
+              <a href="Inkscape.png" data-view data-alt="Le lac et les montagnes du dessin Horizon ouvert dans Inkscape avec le profil Graphite."><svg aria-hidden="true"><use href="#i-pen"/></svg>Inkscape</a>
+            </div>
+            <a id="expand" href="Accueil.png" title="Agrandir la capture" aria-label="Agrandir la capture"><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap catalog" id="applications" aria-labelledby="tit-apps">
+      <h2 id="tit-apps">Les 18 applications</h2>
+      <p class="lead">Choisissez vos logiciels dans l’onglet <strong>Téléchargements</strong> de DEYStudio. Ici, chaque fiche ouvre le site de l’éditeur.</p>
+      <div id="filters" hidden>
+        <div class="families" role="group" aria-label="Famille d’applications">
+          <button data-filter="all" aria-pressed="true">Toutes</button>
+          <button data-filter="image" aria-pressed="false">Image et photo</button>
+          <button data-filter="video" aria-pressed="false">Vidéo, son et 3D</button>
+          <button data-filter="documents" aria-pressed="false">Édition et PDF</button>
+        </div>
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" aria-label="Rechercher une application, un outil Adobe ou un usage" placeholder="Application ou outil Adobe"></label>
+      </div>
+      <p class="sr" id="count" role="status"></p>
+      <ul class="apps" role="list">
+        <li data-family="image" style="--ink:#FFAD54">
+          <a class="app" href="https://inkscape.org/release/" title="Site officiel d’Inkscape" aria-label="Inkscape, logos, tracés vectoriels et affiches. Site officiel">
+            <span class="monogram" aria-hidden="true">In</span>
+            <div>
+              <h3>Inkscape<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Logos, tracés vectoriels et affiches</p>
+              <small>Illustrator</small>
+            </div>
+            <span class="weight">105 Mo</span>
+            <span class="note">Profil Graphite</span>
+          </a>
+        </li>
+        <li data-family="image" style="--ink:#62BCFF">
+          <a class="app" href="https://www.gimp.org/downloads/" title="Site officiel de GIMP" aria-label="GIMP, retouche photo et photomontage. Site officiel">
+            <span class="monogram" aria-hidden="true">Gi</span>
+            <div>
+              <h3>GIMP<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Retouche photo et photomontage</p>
+              <small>Photoshop</small>
+            </div>
+            <span class="weight">177 Mo</span>
+            <span class="note">Profil Graphite</span>
+          </a>
+        </li>
+        <li data-family="image" style="--ink:#6ADBEF">
+          <a class="app" href="https://www.darktable.org/install/" title="Site officiel de darktable" aria-label="darktable, développement raw et catalogue photo. Site officiel">
+            <span class="monogram" aria-hidden="true">Dt</span>
+            <div>
+              <h3>darktable<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Développement RAW et catalogue photo</p>
+              <small>Lightroom · Camera Raw</small>
+            </div>
+            <span class="weight">132 Mo</span>
+            <span class="note">Profil Graphite</span>
+          </a>
+        </li>
+        <li data-family="image" style="--ink:#FE85D4">
+          <a class="app" href="https://krita.org/fr/download/" title="Site officiel de Krita" aria-label="Krita, peinture numérique et dessin au stylet. Site officiel">
+            <span class="monogram" aria-hidden="true">Kr</span>
+            <div>
+              <h3>Krita<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Peinture numérique et dessin au stylet</p>
+              <small>Fresco · Photoshop</small>
+            </div>
+            <span class="weight">158 Mo</span>
+            <span class="note">Thème à importer</span>
+          </a>
+        </li>
+        <li data-family="image" style="--ink:#FFD069">
+          <a class="app" href="https://www.digikam.org/download/" title="Site officiel de digiKam" aria-label="digiKam, classement et métadonnées. Site officiel">
+            <span class="monogram" aria-hidden="true">Dk</span>
+            <div>
+              <h3>digiKam<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Classement et métadonnées</p>
+              <small>Bridge</small>
+            </div>
+            <span class="weight">267 Mo</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#C3A6FF">
+          <a class="app" href="https://kdenlive.org/download/" title="Site officiel de Kdenlive" aria-label="Kdenlive, montage multipiste et sous-titres. Site officiel">
+            <span class="monogram" aria-hidden="true">Kd</span>
+            <div>
+              <h3>Kdenlive<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Montage multipiste et sous-titres</p>
+              <small>Premiere Pro · Premiere Rush</small>
+            </div>
+            <span class="weight">131 Mo</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#FFAC7B">
+          <a class="app" href="https://www.blender.org/download/" title="Site officiel de Blender" aria-label="Blender, animation, effets et rendu 3d. Site officiel">
+            <span class="monogram" aria-hidden="true">Bl</span>
+            <div>
+              <h3>Blender<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Animation, effets et rendu 3D</p>
+              <small>After Effects · Dimension · Substance 3D</small>
+            </div>
+            <span class="weight">343 Mo</span>
+            <span class="note">Thème à importer</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#6FE4C7">
+          <a class="app" href="https://www.audacityteam.org/download/" title="Site officiel de Audacity" aria-label="Audacity, enregistrement et montage audio. Site officiel">
+            <span class="monogram" aria-hidden="true">Au</span>
+            <div>
+              <h3>Audacity<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Enregistrement et montage audio</p>
+              <small>Audition · Podcast</small>
+            </div>
+            <span class="weight">48 Mo</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#C4B0FF">
+          <a class="app" href="https://natrongithub.github.io/" title="Site officiel de Natron" aria-label="Natron, incrustations et composition 2d. Site officiel">
+            <span class="monogram" aria-hidden="true">Na</span>
+            <div>
+              <h3>Natron<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Incrustations et composition 2D</p>
+              <small>After Effects</small>
+            </div>
+            <span class="weight">187 Mo</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#C2A0FF">
+          <a class="app" href="https://handbrake.fr/" title="Site officiel de HandBrake" aria-label="HandBrake, encodage et conversion vidéo par lots. Site officiel">
+            <span class="monogram" aria-hidden="true">Hb</span>
+            <div>
+              <h3>HandBrake<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Encodage et conversion vidéo par lots</p>
+              <small>Media Encoder</small>
+            </div>
+            <span class="weight">24 Mo</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#FA94B9">
+          <a class="app" href="https://opentoonz.github.io/e/" title="Site officiel de OpenToonz" aria-label="OpenToonz, dessin animé image par image. Site officiel">
+            <span class="monogram" aria-hidden="true">Ot</span>
+            <div>
+              <h3>OpenToonz<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Dessin animé image par image</p>
+              <small>Animate · Character Animator</small>
+            </div>
+            <span class="weight">57 Mo</span>
+          </a>
+        </li>
+        <li data-family="video" style="--ink:#84C6FF">
+          <a class="app" href="https://www.synfig.org/" title="Site officiel de Synfig Studio" aria-label="Synfig Studio, animation vectorielle et interpolation. Site officiel">
+            <span class="monogram" aria-hidden="true">Sy</span>
+            <div>
+              <h3>Synfig Studio<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Animation vectorielle et interpolation</p>
+              <small>Animate</small>
+            </div>
+            <span class="weight">106 Mo</span>
+          </a>
+        </li>
+        <li data-family="documents" style="--ink:#FF829B">
+          <a class="app" href="https://www.scribus.net/downloads/" title="Site officiel de Scribus" aria-label="Scribus, brochures, affiches et livres. Site officiel">
+            <span class="monogram" aria-hidden="true">Sc</span>
+            <div>
+              <h3>Scribus<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Brochures, affiches et livres</p>
+              <small>InDesign</small>
+            </div>
+            <span class="weight">119 Mo</span>
+          </a>
+        </li>
+        <li data-family="documents" style="--ink:#89C4FF">
+          <a class="app" href="https://fr.libreoffice.org/download/telecharger-libreoffice/" title="Site officiel de LibreOffice Writer" aria-label="LibreOffice Writer, rédaction et révision des textes. Site officiel">
+            <span class="monogram" aria-hidden="true">Wr</span>
+            <div>
+              <h3>LibreOffice Writer<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Rédaction et révision des textes</p>
+              <small>InCopy</small>
+            </div>
+            <span class="weight">359 Mo</span>
+            <span class="note">LibreOffice</span>
+          </a>
+        </li>
+        <li data-family="documents" style="--ink:#FFA464">
+          <a class="app" href="https://fr.libreoffice.org/download/telecharger-libreoffice/" title="Site officiel de LibreOffice Draw" aria-label="LibreOffice Draw, corrections ponctuelles sur pdf. Site officiel">
+            <span class="monogram" aria-hidden="true">Dr</span>
+            <div>
+              <h3>LibreOffice Draw<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Corrections ponctuelles sur PDF</p>
+              <small>Acrobat Pro · Export PDF</small>
+            </div>
+            <span class="weight">359 Mo</span>
+            <span class="note">LibreOffice</span>
+          </a>
+        </li>
+        <li data-family="documents" style="--ink:#FF8181">
+          <a class="app" href="https://okular.kde.org/fr/download/" title="Site officiel de Okular" aria-label="Okular, lecture et annotation de pdf. Site officiel">
+            <span class="monogram" aria-hidden="true">Ok</span>
+            <div>
+              <h3>Okular<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Lecture et annotation de PDF</p>
+              <small>Acrobat Reader</small>
+            </div>
+            <span class="weight">157 Mo</span>
+          </a>
+        </li>
+        <li data-family="documents" style="--ink:#FF927A">
+          <a class="app" href="https://pdfsam.org/pdfsam-basic/" title="Site officiel de PDFsam Basic" aria-label="PDFsam Basic, fusion, découpe et rotation de pages pdf. Site officiel">
+            <span class="monogram" aria-hidden="true">Pb</span>
+            <div>
+              <h3>PDFsam Basic<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Fusion, découpe et rotation de pages PDF</p>
+              <small>Acrobat Pro</small>
+            </div>
+            <span class="weight">92 Mo</span>
+          </a>
+        </li>
+        <li data-family="documents" style="--ink:#FFAB8E">
+          <a class="app" href="https://www.naps2.com/" title="Site officiel de NAPS2" aria-label="NAPS2, numérisation et reconnaissance de texte. Site officiel">
+            <span class="monogram" aria-hidden="true">Ns</span>
+            <div>
+              <h3>NAPS2<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
+              <p>Numérisation et reconnaissance de texte</p>
+              <small>Adobe Scan</small>
+            </div>
+            <span class="weight">45 Mo</span>
+          </a>
+        </li>
+      </ul>
+      <p id="empty" hidden>Aucun résultat dans cette sélection. <button id="clear">Tout afficher</button></p>
+      <p class="legend">Les tailles indiquent le volume à télécharger. Les 18 applications correspondent à 17 téléchargements, car Writer et Draw partagent celui de LibreOffice.</p>
+      <div class="pack">
+        <div>
+          <svg aria-hidden="true"><use href="#i-book"/></svg>
+          <div>
+            <h3>Vous utilisez déjà Adobe&nbsp;?</h3>
+            <p>Consultez les correspondances par métier et les précautions à prendre pour vos fichiers PSD, AI, PDF et vos projets vidéo.</p>
+          </div>
+        </div>
+        <a class="btn secondary" href="Audit.html">Consulter l’audit<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </section>
+    <section id="installation" aria-labelledby="guide-title">
+      <div class="wrap steps">
+        <div class="setup">
+          <a id="setup" href="Telechargements.png" aria-label="Agrandir la capture des téléchargements">
+            <img src="Telechargements.png" loading="lazy" alt="La sélection des logiciels dans l’onglet Téléchargements de DEYStudio." width="1080" height="758">
+            <span><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+        </div>
+        <div class="guide">
+          <h2 id="guide-title">Vos premiers pas</h2>
+          <ol>
+            <li><h3>Ouvrez DEYStudio</h3>
+              <p>Sous Windows 10 ou 11 x64 avec .NET Framework 4.8, placez le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe">fichier EXE</a> dans le dossier de votre choix. <a href="#verification">Vérifiez son empreinte</a> puis ouvrez-le.</p>
+            </li>
+            <li><h3>Choisissez vos applications</h3>
+              <p>Dans <strong>Téléchargements</strong>, cochez les logiciels voulus puis cliquez sur <strong>Télécharger la sélection</strong>. Après le contrôle SHA-256, choisissez <strong>Installer</strong> pour chaque logiciel ou <strong>Ajouter au PC</strong> pour Inkscape.</p>
+            </li>
+            <li><h3>Essayez le thème Graphite</h3>
+              <p>Dans <strong>Applications</strong>, sélectionnez Inkscape, puis <strong>Essayer Horizon.svg</strong>. Sur le dessin du lac, utilisez <kbd>V</kbd> pour sélectionner le voilier et <kbd>P</kbd> pour passer à la plume.</p>
+            </li>
+          </ol>
+          <div class="resources">
+            <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip"><svg aria-hidden="true"><use href="#i-download"/></svg>Archive ZIP avec guide</a>
+            <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/SHA256SUMS.txt"><svg aria-hidden="true"><use href="#i-download"/></svg>Empreintes SHA-256</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions fréquentes</h2>
+      <div>
+        <details id="formats">
+          <summary>Quel fichier télécharger&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe">lanceur EXE</a> suffit pour commencer. Il s’ouvre sans installation. L’<a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip">archive ZIP</a> contient le même lanceur, le guide <strong>README.md</strong>, les thèmes, une copie de l’exemple Horizon, les captures et l’audit consultable hors ligne. Extrayez tout le ZIP avant d’ouvrir <strong>DEYStudio.exe</strong>.</p><p>DEYStudio est gratuit. Les programmes de création se téléchargent séparément depuis le lanceur. Vous pouvez aussi utiliser les logiciels déjà présents sur votre PC.</p>
+        </details>
+        <details id="verification">
+          <summary>Comment vérifier le fichier téléchargé&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Pour cette première version publique, l’exécutable est <strong>non signé</strong>. Windows peut afficher un avertissement. Téléchargez toujours depuis la <a href="https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0">page officielle de la version</a>.</p><p>Dans le dossier du fichier téléchargé, ouvrez PowerShell et exécutez la commande correspondant à votre fichier.</p><pre><code>Get-FileHash .\DEYStudio-0.2-Windows.exe -Algorithm SHA256</code></pre><pre><code>Get-FileHash .\DEYStudio-0.2-Windows.zip -Algorithm SHA256</code></pre><p>Comparez les 64 caractères de la valeur <strong>Hash</strong> à la ligne du même fichier dans <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. Si les valeurs diffèrent, n’ouvrez pas le fichier. Cette comparaison contrôle l’intégrité du téléchargement. Elle ne certifie pas l’identité de l’éditeur.</p>
+        </details>
+        <details id="graphite">
+          <summary>Quels logiciels proposent Graphite&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Inkscape, GIMP et darktable disposent de profils séparés. Pour retrouver les réglages habituels, fermez l’éditeur et choisissez <strong>Ouvrir sans Graphite</strong>. Dans darktable, le catalogue Graphite est distinct. Pour un premier essai, utilisez des copies des photos et de leurs fichiers XMP.</p><p>Krita et Blender 4.5 acceptent un thème à importer. Le guide du ZIP détaille la procédure. Les treize autres applications utilisent leur propre interface.</p>
+        </details>
+        <details id="adobe">
+          <summary>Puis-je reprendre mes projets Adobe&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Cela dépend du logiciel et du fichier. Gardez les originaux et travaillez sur des copies. Comparez les calques d’un PSD dans GIMP, demandez un AI compatible PDF pour Inkscape ou un IDML pour Scribus. Le thème modifie l’interface et ne change pas la prise en charge des formats. L’<a href="Audit.html">audit détaillé</a> décrit les limites par outil.</p>
+        </details>
+        <details id="installation-aide">
+          <summary>Que faire si une application manque&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Tapez <kbd>F5</kbd> dans le lanceur. Si le logiciel est déjà installé, ouvrez sa fiche et choisissez <strong>Localiser…</strong> pour sélectionner son exécutable. Si un téléchargement échoue, utilisez <strong>Réessayer</strong>, puis le lien <strong>Site officiel</strong> si nécessaire.</p><p>Chaque installateur peut demander des droits d’administration ou des composants supplémentaires. HandBrake 1.11.2 nécessite .NET Desktop Runtime 10 x64. LibreOffice peut demander Visual C++ Redistributable x64. Inkscape et Natron utilisent l’outil tar de Windows pour l’extraction.</p>
+        </details>
+        <details id="fichiers">
+          <summary>Où sont conservés les téléchargements&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Cliquez sur <strong>Dossier des fichiers</strong> dans <strong>Téléchargements</strong> pour ouvrir <code>%LOCALAPPDATA%\DEYStudio\Telechargements</code>. Une fois l’installation terminée et les assistants fermés, vous pouvez effacer les anciens paquets. Prévoyez de l’espace en plus pour l’extraction et les logiciels installés.</p>
+        </details>
+        <details id="essais">
+          <summary>Quels essais ont été réalisés&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Les 17 adresses ont été contrôlées. Inkscape, NAPS2 et Natron ont été téléchargés et vérifiés intégralement. Le parcours complet jusqu’à l’ouverture du logiciel a été testé avec Inkscape. Les autres installations et la fidélité des projets complexes restent à vérifier.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#haut" aria-label="DEYStudio, retour en haut"><img width="40" height="40" src="DEYStudio.svg" alt=""><span>DEY<b>Studio</b></span></a>
+      <div class="links">
+        <a href="https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0">Version 0.2.0</a>
+        <a href="https://github.com/Deyron023/DEYStudio">GitHub<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="#haut">Haut de page<svg aria-hidden="true"><use href="#i-up"/></svg></a>
+      </div>
+      <p>DEYStudio est un projet indépendant d’Adobe et des éditeurs des logiciels référencés.</p>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="toolbar">
+      <button id="prev" aria-label="Capture précédente"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <strong id="caption" aria-live="polite"></strong>
+      <button id="next" aria-label="Capture suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="size" aria-label="Zoomer" title="Zoomer" aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <button id="close" aria-label="Fermer" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="canvas" tabindex="0" role="region" aria-label="Image agrandie"><img id="full" alt=""></div>
+  </dialog>
+</body>
+</html>
