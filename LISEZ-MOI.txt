@@ -1,0 +1,50 @@
+﻿DEYStudio 0.2 pour Windows x64
+
+Le fichier DEYStudio-0.2-Windows.exe suffit pour démarrer. Placez-le dans votre dossier d’applications et ouvrez-le. Le ZIP contient le même lanceur nommé DEYStudio.exe, les thèmes, l’exemple, les captures et l’audit consultable hors ligne. Les logiciels de création se téléchargent à la demande dans le lanceur.
+
+DEYStudio est un projet indépendant d’Adobe et de DEYOffice. Il fonctionne sur Windows 10 ou 11 x64 avec .NET Framework 4.8. L’exécutable est compilé localement et non signé. Il ne nécessite aucune installation préalable du lanceur.
+
+Choisir les logiciels à ajouter
+
+1. Ouvrir Téléchargements. Si aucun logiciel du catalogue n’est détecté, le lanceur commence sur cet écran. Cliquer sur un nom pour consulter sa fiche ou sur Télécharger pour obtenir son programme.
+2. Pour préparer plusieurs applications, cocher les logiciels voulus. Vérifier la taille totale puis choisir Télécharger la sélection. Les fichiers arrivent l’un après l’autre. Un échec laisse la file continuer. Annuler retire un élément de la file ou interrompt son transfert. Un nouvel essai recommence le fichier concerné.
+3. Après vérification SHA-256, cliquer sur Installer pour lancer l’assistant de l’éditeur. Suivre ses étapes et choisir ses options, notamment les associations de fichiers. Windows peut demander des droits d’administration. Les assistants se lancent un à la fois. Pour Inkscape, Ajouter au PC extrait la version portable dans le compte courant.
+4. Le lanceur recherche à nouveau les programmes quand l’assistant se ferme. Si le logiciel est ailleurs, essayer Actualiser ou F5, puis cliquer sur son nom et choisir Localiser… pour désigner son exécutable. Applications → À ajouter affiche à tout moment les logiciels non détectés.
+5. Pour changer de sélection, revenir dans Téléchargements. Aucun besoin de réinstaller DEYStudio. Writer et Draw partagent le téléchargement de LibreOffice. Les 18 fiches correspondent à 17 paquets.
+
+Prérequis selon les applications — HandBrake 1.11.2 nécessite .NET Desktop Runtime 10 x64. LibreOffice peut nécessiter le composant Visual C++ Redistributable x64. Natron et Inkscape utilisent l’outil tar de Windows pour l’extraction. Prévoir davantage d’espace disque que la taille du téléchargement. L’archive Inkscape occupe environ 105 Mo et sa copie extraite environ 630 Mo.
+
+Fichiers déjà téléchargés — Les paquets complets restent dans %LOCALAPPDATA%\DEYStudio\Telechargements. Le bouton Dossier des fichiers ouvre cet emplacement. Une fois les assistants fermés, on peut y effacer les anciens paquets pour libérer de l’espace. Le lanceur vérifie l’empreinte à nouveau avant toute installation. Si un éditeur déplace ou remplace un fichier, utiliser Réessayer puis, si nécessaire, le lien Site officiel de sa fiche. En cas d’indisponibilité du paquet Okular, un lien vers le Microsoft Store est proposé.
+
+Premier essai graphique
+
+1. Dans Applications, rechercher Illustrator ou Inkscape avec Ctrl + F. Le filtre Graphite regroupe les trois profils et les deux thèmes à importer. Sur ce PC affiche les logiciels détectés.
+2. Après avoir ajouté Inkscape, choisir Essayer Horizon.svg. Le lanceur ouvre une copie de travail à cinq calques. Dans le panneau de droite, masquer le calque Voilier, le réafficher, puis appuyer sur P pour choisir la plume. V sert à sélectionner et A à modifier les nœuds.
+3. Ouvrir avec Graphite démarre l’éditeur sans imposer de document. Pour retrouver les réglages habituels, fermer l’éditeur puis choisir Ouvrir sans Graphite.
+4. Audit donne accès aux cinq chapitres hors connexion. Chercher par exemple Photoshop, PSD, montage ou PDF. Le bouton Imprimer tient compte de la recherche.
+
+Profils et retour en arrière
+
+- Inkscape 1.4.4 utilise des icônes monochromes, la boîte à outils verticale à gauche, le panneau Calques et objets à droite et les raccourcis Illustrator fournis avec l’éditeur. L’application bascule sur les raccourcis par défaut si ce fichier manque à l’initialisation. La feuille de style requiert au moins la version 1.4.3.
+- GIMP 3 reçoit un thème sombre et des icônes symboliques. Afficher les calques, les canaux et les chemins dans le groupe de droite. Le choix des panneaux reste manuel.
+- darktable 5 utilise un catalogue et un cache dédiés. Le catalogue habituel ne sera donc pas visible dans Graphite. Pour le premier essai, travailler avec des copies des photos et fichiers XMP, car darktable peut écrire les métadonnées à côté des photos.
+- Krita propose des thèmes dans les ressources (https://docs.krita.org/en/reference_manual/main_menu/settings_menu.html). Ouvrir le dossier des ressources depuis les préférences de Krita, puis créer le sous-dossier color-schemes si nécessaire. Y copier themes\krita\DEYGraphite.colors sous un nom disponible, relancer Krita et choisir DEY Graphite dans les thèmes. Pour revenir en arrière, choisir le thème initial.
+- Blender 4.5 LTS accepte themes\blender\DEYGraphite.xml dans Édition → Préférences → Thèmes → Installer. Enregistrer auparavant le thème personnalisé actuel. La notice Blender figure dans le ZIP, dans themes\blender\README.md.
+- Les treize autres fiches orientent vers les réglages natifs. Les menus, raccourcis et formats de chaque logiciel gardent leurs propres particularités.
+
+Le lanceur prépare ses trois profils au premier démarrage demandé dans %LOCALAPPDATA%\DEYStudio\Graphite-v1. Il ne remplace pas un fichier de réglages déjà présent. Sous %LOCALAPPDATA%\DEYStudio, le dossier chemins mémorise les programmes localisés, Applications accueille Inkscape portable et Exemples contient la copie de travail. Rouvrir l’exemple reprend les modifications enregistrées. Une copie vierge est fournie dans le ZIP.
+
+Pour réinitialiser un profil, fermer l’éditeur puis renommer et conserver son sous-dossier dans Graphite-v1. Le lancement suivant le recrée. Conserver en particulier les bases de données de darktable et toute création personnelle avant de mettre de côté le dossier de données. Le bouton Thèmes ouvre les modèles de référence. Les trois profils automatiques utilisent les ressources embarquées du lanceur.
+
+Vérifications du 15 décembre 2026
+
+Les 17 adresses ont fourni un en-tête de fichier conforme au format annoncé. Les fichiers Inkscape, NAPS2 et Natron ont été téléchargés intégralement et vérifiés. Les archives Inkscape et Natron ont été extraites. L’installeur de Natron et celui de NAPS2 sont restés fermés. Seul Inkscape a fait l’objet du parcours complet jusqu’au lancement depuis la copie téléchargée. Les autres installations restent à vérifier en conditions réelles.
+
+L’accueil a été rendu hors écran en grand et petit format. Les 18 fiches, les filtres, les emplacements simulés, la séparation des profils et la conservation des préférences ont été contrôlés. L’audit a fait l’objet d’essais dans Edge en largeur mobile et bureau, avec filtrage et impression A4.
+
+L’essai sur bureau Windows privé a démarré Inkscape 1.4.4 avec les paramètres produits par DEYStudio. La capture montre les menus en français et les cinq calques d’Horizon. Le test vérifie les couleurs de l’interface et le changement d’outil après P. Des extensions facultatives dont ps2pdf manquaient dans l’environnement de test. L’ouverture EPS reste à contrôler.
+
+GTK 3 a accepté les trois feuilles CSS. Les fichiers de Krita et Blender ont fait l’objet de vérifications de structure. Les quatre éditeurs autres qu’Inkscape restent à contrôler visuellement. Les fichiers de production et les échanges complexes entre logiciels n’ont pas été validés.
+
+Site du projet — https://deyron023.github.io/DEYStudio/
+Téléchargements — https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0
