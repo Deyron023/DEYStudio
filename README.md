@@ -1,12 +1,16 @@
 [![DEYStudio pour Windows, 18 applications à la carte](docs/Apercu.png)](https://deyron023.github.io/DEYStudio/)
 
-# DEYStudio 0.2
+# DEYStudio
 
-Retouchez des photos, dessinez, montez une vidéo ou préparez un PDF depuis un même lanceur Windows. Recherchez un outil par son nom ou par celui d’une application Adobe que vous connaissez déjà. DEYStudio retrouve vos logiciels installés et vous laisse télécharger les autres à la demande.
+**Choisissez parmi 18 applications pour dessiner, retoucher des photos ou monter une vidéo.** Le lanceur retrouve vos logiciels installés et vous laisse télécharger les autres séparément. Recherchez un outil par son nom ou par celui d’une application Adobe que vous connaissez déjà.
 
-**[Télécharger le lanceur Windows x64](https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe)** · [Archive ZIP avec guide et exemples](https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip) · [Empreintes SHA-256](https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/SHA256SUMS.txt)
+**[Télécharger DEYStudio pour Windows x64](https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe)** · [Notes de version](https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0) · [Empreintes SHA-256](https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/SHA256SUMS.txt)
 
-Windows 10 ou 11 x64 avec .NET Framework 4.8. Le lanceur est gratuit et s’ouvre sans installation. Cette première version publique est **non signée**. Windows peut afficher un avertissement. Consultez [le guide de vérification](https://deyron023.github.io/DEYStudio/) avant d’ouvrir le fichier.
+Windows 10 ou 11 x64 · .NET Framework 4.8 · Lanceur gratuit et portable · Version 0.2
+
+Le lanceur est **non signé**. Windows peut afficher un avertissement. [Vérifiez le fichier](https://deyron023.github.io/DEYStudio/#verification) avant de l’ouvrir.
+
+Le fichier **EXE suffit pour commencer**. Pour garder le guide, les thèmes et les exemples hors ligne, choisissez l’[archive ZIP](https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip).
 
 ## Premier dessin avec Inkscape
 
@@ -35,6 +39,6 @@ Inkscape, GIMP et darktable disposent de profils séparés. Pour retrouver vos p
 
 Krita et Blender disposent de thèmes à importer. Les treize autres outils conservent leurs interfaces natives. [L’audit en cinq chapitres](https://deyron023.github.io/DEYStudio/Audit.html) détaille les équivalences, les formats et les limites à vérifier sur vos projets.
 
-**[Découvrir DEYStudio](https://deyron023.github.io/DEYStudio/)** · [Guide de démarrage](LISEZ-MOI.txt) · [Notes de version](https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0)
+**[Découvrir DEYStudio](https://deyron023.github.io/DEYStudio/)** · [Guide de démarrage](LISEZ-MOI.txt)
 
 Ce dépôt public rassemble le site, les illustrations et la documentation. Le code source du lanceur reste privé. Chaque logiciel référencé conserve sa licence. DEYStudio est indépendant d’Adobe et des éditeurs des applications proposées.
