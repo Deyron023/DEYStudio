@@ -8,8 +8,11 @@
     if (target && target.tagName === "DETAILS") target.open = true;
   }
   window.addEventListener("hashchange", revealDetails);
-  document.querySelectorAll('a[href="#verification"]').forEach(link => {
-    link.addEventListener("click", () => { $("verification").open = true; });
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const target = $(link.hash.slice(1));
+    if (target && target.tagName === "DETAILS") {
+      link.addEventListener("click", event => { if (regular(event)) target.open = true; });
+    }
   });
   revealDetails();
 
@@ -75,6 +78,34 @@
 
   const links = [...document.querySelectorAll("[data-view]")];
   const shots = links.map(a => ({ url: a.href, alt: a.dataset.alt, label: a.textContent.trim() }));
+  const guide = document.querySelector(".systems");
+  const systems = [...guide.querySelectorAll("button")];
+  const setup = $("setup");
+  const preview = setup.querySelector("img");
+  function guideFor(button) {
+    for (const option of systems) {
+      option.setAttribute("aria-pressed", String(option === button));
+      $(option.getAttribute("aria-controls")).hidden = option !== button;
+    }
+    const shot = shots[links.findIndex(link => link.getAttribute("href") === button.dataset.shot)];
+    setup.href = preview.src = shot.url;
+    preview.alt = shot.alt;
+    setup.setAttribute("aria-label", "Agrandir la capture. " + shot.label);
+  }
+  systems.forEach(button => button.addEventListener("click", () => guideFor(button)));
+  const forHash = () => systems.find(b => "#" + b.getAttribute("aria-controls") === location.hash);
+  window.addEventListener("hashchange", () => {
+    const target = forHash();
+    if (target) {
+      guideFor(target);
+      $("installation").scrollIntoView();
+    }
+  });
+  const initialGuide = forHash();
+  guideFor(initialGuide || systems[0]);
+  guide.hidden = false;
+  if (initialGuide) $("installation").scrollIntoView();
+
   const dialog = $("viewer");
   const full = $("full");
   let active = 0;
@@ -126,7 +157,7 @@
       link.addEventListener("click", event => {
         if (!regular(event)) return;
         event.preventDefault();
-        show(link === $("setup") ? 1 : active);
+        show(link === setup ? shots.findIndex(shot => shot.url === setup.href) : active);
         dialog.showModal();
       });
     }

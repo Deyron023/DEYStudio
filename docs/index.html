@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0e1c">
   <meta name="referrer" content="no-referrer">
-  <title>DEYStudio — Votre studio créatif à la carte pour Windows</title>
-  <meta name="description" content="Téléchargez DEYStudio pour Windows x64. Choisissez parmi 18 applications libres pour le dessin, la photo, la vidéo, le son et les PDF.">
+  <title>DEYStudio — Votre studio créatif à la carte pour Windows et Linux</title>
+  <meta name="description" content="Téléchargez DEYStudio pour Windows et Linux. Choisissez parmi 18 applications libres pour le dessin, la photo, la vidéo, le son et les PDF.">
   <link rel="canonical" href="https://deyron023.github.io/DEYStudio/">
   <meta property="og:url" content="https://deyron023.github.io/DEYStudio/">
   <meta property="og:title" content="DEYStudio — Votre studio créatif à la carte">
-  <meta property="og:description" content="Un lanceur gratuit pour 18 applications créatives libres, avec les thèmes Graphite et un guide des formats.">
+  <meta property="og:description" content="Un lanceur gratuit pour Windows et Linux, 18 applications créatives libres, avec les thèmes Graphite et un guide des formats.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image" content="https://deyron023.github.io/DEYStudio/Apercu.png">
-  <meta property="og:image:alt" content="Aperçu de DEYStudio pour Windows">
+  <meta property="og:image:alt" content="DEYStudio pour Windows et Linux">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,6 +39,7 @@
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
     <symbol id="i-windows" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.22c-3.24.71-3.93-1.37-3.93-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.21 1.78 1.21 1.04 1.78 2.73 1.27 3.4.98.11-.75.42-1.27.76-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.21 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.73 5.44-5.33 5.73.42.36.79 1.07.79 2.16v3.22c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14 4l6 6-4 9-13 2 2-13 9-4Zm0 0 2-2 6 6-2 2M4 20l6-6"/><circle cx="11.5" cy="12.5" r="2"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
   </svg>
@@ -59,14 +60,20 @@
     <section class="hero" aria-labelledby="titre">
       <div class="wrap hero-in">
         <div class="intro">
-          <div class="platform"><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows x64<span></span>Version 0.2</div>
+          <div class="platform">Windows et Linux<span></span>Version 0.2.1</div>
           <h1 id="titre">Votre studio<br>créatif<br><em>à la carte.</em></h1>
-          <p>Du dessin au montage vidéo, choisissez parmi 18 applications libres à télécharger et à ouvrir depuis un seul lanceur en français.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe" aria-describedby="requis"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger DEYStudio</a>
-            <a class="btn secondary" href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip" aria-describedby="requis">Archive ZIP</a>
+          <p>Du dessin au montage vidéo, choisissez parmi 18 applications libres depuis un lanceur gratuit en français.</p>
+          <div class="actions" id="telechargements">
+            <div class="choice">
+              <a class="btn primary" href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe" aria-label="Télécharger DEYStudio pour Windows x64 au format EXE" aria-describedby="win-requis"><svg aria-hidden="true"><use href="#i-download"/></svg>Windows x64 <small>EXE</small></a>
+              <div id="win-requis">EXE non signé <span>·</span> <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip" aria-label="Télécharger le ZIP Windows">ZIP<span class="format-name"> Windows</span></a></div>
+            </div>
+            <div class="choice">
+              <a class="btn secondary" href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux-x86_64.AppImage" aria-label="Télécharger DEYStudio pour Linux x86_64 au format AppImage" aria-describedby="linux-requis"><svg aria-hidden="true"><use href="#i-download"/></svg>Linux <small>AppImage</small></a>
+              <div><a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux.deb" aria-label="Télécharger le paquet .deb pour Debian ou Ubuntu">Paquet .deb</a> <span>·</span> <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux.zip" aria-label="Télécharger le ZIP Linux">ZIP<span class="format-name"> Linux</span></a></div>
+            </div>
           </div>
-          <div class="fine" id="requis">Gratuit <span>·</span> EXE non signé <span>·</span> <a href="#verification">Vérifier le fichier<svg aria-hidden="true"><use href="#i-external"/></svg></a></div>
+          <div class="fine"><span id="linux-requis">Linux x86_64 avec Java graphique 11+</span><a href="#verification">Vérifier le SHA-256<svg aria-hidden="true"><use href="#i-external"/></svg></a></div>
         </div>
         <figure id="apercu" aria-label="Captures de DEYStudio">
           <div class="aurora" aria-hidden="true">
@@ -85,13 +92,14 @@
               <g color="#ffe6ab"><use href="#glint" transform="translate(976 531) scale(1.05)"/><use href="#glint" transform="translate(996 561) scale(.46)"/><use href="#glint" transform="translate(160 568) scale(.54)"/></g>
             </svg>
           </div>
-          <a id="zoom" class="screen" href="Accueil.png" aria-label="Agrandir la capture de l’accueil">
-            <img id="shot" src="Accueil.png" width="1080" height="758" fetchpriority="high" alt="La fiche Inkscape dans le lanceur DEYStudio et ses options de profil.">
+          <a id="zoom" class="screen" href="Accueil.png" aria-label="Agrandir la capture du lanceur Windows">
+            <img id="shot" src="Accueil.png" width="1080" height="758" fetchpriority="high" alt="La fiche Inkscape dans le lanceur DEYStudio pour Windows.">
           </a>
           <figcaption>
             <div class="views" aria-label="Choisir la capture">
-              <a href="Accueil.png" data-view data-alt="La fiche Inkscape dans le lanceur DEYStudio et ses options de profil." aria-current="true"><svg aria-hidden="true"><use href="#i-home"/></svg>Accueil</a>
-              <a href="Telechargements.png" data-view data-alt="La sélection des logiciels dans l’onglet Téléchargements de DEYStudio."><svg aria-hidden="true"><use href="#i-download"/></svg>Téléchargements</a>
+              <a href="Accueil.png" data-view data-alt="La fiche Inkscape dans le lanceur DEYStudio pour Windows." aria-current="true"><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</a>
+              <a href="Linux.png" data-view data-alt="La fiche Inkscape et son profil Graphite dans DEYStudio 0.2.1 sous Linux."><svg aria-hidden="true"><use href="#i-linux"/></svg>Linux</a>
+              <a href="Telechargements.png" data-view data-alt="La sélection des logiciels dans l’onglet Téléchargements sous Windows."><svg aria-hidden="true"><use href="#i-download"/></svg>Téléchargements</a>
               <a href="Inkscape.png" data-view data-alt="Le lac et les montagnes du dessin Horizon ouvert dans Inkscape avec le profil Graphite."><svg aria-hidden="true"><use href="#i-pen"/></svg>Inkscape</a>
             </div>
             <a id="expand" href="Accueil.png" title="Agrandir la capture" aria-label="Agrandir la capture"><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
@@ -101,7 +109,7 @@
     </section>
     <section class="wrap catalog" id="applications" aria-labelledby="tit-apps">
       <h2 id="tit-apps">Les 18 applications</h2>
-      <p class="lead">Choisissez vos logiciels dans l’onglet <strong>Téléchargements</strong> de DEYStudio. Ici, chaque fiche ouvre le site de l’éditeur.</p>
+      <p class="lead">Retrouvez ces outils dans l’onglet <strong>Téléchargements</strong> de DEYStudio. Les fiches ouvrent le site de l’éditeur et indiquent la taille du téléchargement Windows.</p>
       <div id="filters" hidden>
         <div class="families" role="group" aria-label="Famille d’applications">
           <button data-filter="all" aria-pressed="true">Toutes</button>
@@ -196,7 +204,7 @@
           </a>
         </li>
         <li data-family="video" style="--ink:#6FE4C7">
-          <a class="app" href="https://www.audacityteam.org/download/" title="Site officiel de Audacity" aria-label="Audacity, enregistrement et montage audio. Site officiel">
+          <a class="app" href="https://www.audacityteam.org/download/" title="Site officiel d’Audacity" aria-label="Audacity, enregistrement et montage audio. Site officiel">
             <span class="monogram" aria-hidden="true">Au</span>
             <div>
               <h3>Audacity<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
@@ -229,7 +237,7 @@
           </a>
         </li>
         <li data-family="video" style="--ink:#FA94B9">
-          <a class="app" href="https://opentoonz.github.io/e/" title="Site officiel de OpenToonz" aria-label="OpenToonz, dessin animé image par image. Site officiel">
+          <a class="app" href="https://opentoonz.github.io/e/" title="Site officiel d’OpenToonz" aria-label="OpenToonz, dessin animé image par image. Site officiel">
             <span class="monogram" aria-hidden="true">Ot</span>
             <div>
               <h3>OpenToonz<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
@@ -286,7 +294,7 @@
           </a>
         </li>
         <li data-family="documents" style="--ink:#FF8181">
-          <a class="app" href="https://okular.kde.org/fr/download/" title="Site officiel de Okular" aria-label="Okular, lecture et annotation de pdf. Site officiel">
+          <a class="app" href="https://okular.kde.org/fr/download/" title="Site officiel d’Okular" aria-label="Okular, lecture et annotation de pdf. Site officiel">
             <span class="monogram" aria-hidden="true">Ok</span>
             <div>
               <h3>Okular<svg aria-hidden="true"><use href="#i-external"/></svg></h3>
@@ -320,13 +328,13 @@
         </li>
       </ul>
       <p id="empty" hidden>Aucun résultat dans cette sélection. <button id="clear">Tout afficher</button></p>
-      <p class="legend">Les tailles indiquent le volume à télécharger. Les 18 applications correspondent à 17 téléchargements, car Writer et Draw partagent celui de LibreOffice.</p>
+      <p class="legend">Les 18 applications correspondent à 17 téléchargements sous Windows. Sous Linux, 16 paquets Flathub couvrent 17 applications. Le lanceur récupère PDFsam Basic auprès de son éditeur. Writer et Draw partagent le même paquet LibreOffice.</p>
       <div class="pack">
         <div>
           <svg aria-hidden="true"><use href="#i-book"/></svg>
           <div>
             <h3>Vous utilisez déjà Adobe&nbsp;?</h3>
-            <p>Consultez les correspondances par métier et les précautions à prendre pour vos fichiers PSD, AI, PDF et vos projets vidéo.</p>
+            <p>L’audit compare les versions Windows des logiciels. Consultez les correspondances par métier et les précautions à prendre pour vos fichiers PSD, AI, PDF et vos projets vidéo.</p>
           </div>
         </div>
         <a class="btn secondary" href="Audit.html">Consulter l’audit<svg aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -335,14 +343,31 @@
     <section id="installation" aria-labelledby="guide-title">
       <div class="wrap steps">
         <div class="setup">
-          <a id="setup" href="Telechargements.png" aria-label="Agrandir la capture des téléchargements">
-            <img src="Telechargements.png" loading="lazy" alt="La sélection des logiciels dans l’onglet Téléchargements de DEYStudio." width="1080" height="758">
+          <a id="setup" href="Linux.png" aria-label="Agrandir la capture de DEYStudio sous Linux">
+            <img src="Linux.png" width="1110" height="788" loading="lazy" alt="La fiche Inkscape et son profil Graphite dans DEYStudio 0.2.1 sous Linux.">
             <span><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
           </a>
         </div>
         <div class="guide">
           <h2 id="guide-title">Vos premiers pas</h2>
-          <ol>
+          <div class="systems" role="group" aria-label="Guide d’installation par système" hidden>
+            <button type="button" aria-controls="linux" aria-pressed="true" data-shot="Linux.png"><svg aria-hidden="true"><use href="#i-linux"/></svg>Linux</button>
+            <button type="button" aria-controls="windows" aria-pressed="false" data-shot="Telechargements.png"><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</button>
+          </div>
+          <noscript><h3>Linux</h3></noscript>
+          <ol id="linux">
+            <li><h3>Choisissez le format Linux</h3>
+              <p>Prévoyez Java 11 ou plus récent avec prise en charge graphique. Choisissez l’<a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux-x86_64.AppImage">AppImage x86_64</a>, le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux.deb">paquet Debian ou Ubuntu</a> ou l’<a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux.zip">archive ZIP</a>. <a href="#verification">Vérifiez le fichier</a> avant de l’ouvrir.</p>
+            </li>
+            <li><h3>Lancez DEYStudio</h3>
+              <p>Autorisez l’exécution de l’AppImage dans ses propriétés ou <a href="#fuse">consultez la méthode sans FUSE</a>. Pour le <strong>.deb</strong>, utilisez l’installateur de votre distribution. Pour le ZIP, extrayez-le et exécutez <code>sh DEYStudio.sh</code> dans le dossier du script.</p>
+            </li>
+            <li><h3>Ajoutez vos outils</h3>
+              <p>Vérifiez les <a href="#flatpak">prérequis pour Flatpak et PDFsam Basic</a>. Dans <strong>Téléchargements</strong>, cliquez sur <strong>Installer</strong> ou cochez plusieurs logiciels puis <strong>Installer la sélection</strong>. Relisez la liste et confirmez avec <strong>Télécharger et installer</strong>.</p>
+            </li>
+          </ol>
+          <noscript><h3>Windows</h3></noscript>
+          <ol id="windows">
             <li><h3>Ouvrez DEYStudio</h3>
               <p>Sous Windows 10 ou 11 x64 avec .NET Framework 4.8, placez le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe">fichier EXE</a> dans le dossier de votre choix. <a href="#verification">Vérifiez son empreinte</a> puis ouvrez-le.</p>
             </li>
@@ -354,8 +379,8 @@
             </li>
           </ol>
           <div class="resources">
-            <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip"><svg aria-hidden="true"><use href="#i-download"/></svg>Archive ZIP avec guide</a>
-            <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/SHA256SUMS.txt"><svg aria-hidden="true"><use href="#i-download"/></svg>Empreintes SHA-256</a>
+            <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/SHA256SUMS.txt"><svg aria-hidden="true"><use href="#i-download"/></svg>Empreintes SHA-256</a>
+            <a href="https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.1">Tous les fichiers<svg aria-hidden="true"><use href="#i-external"/></svg></a>
           </div>
         </div>
       </div>
@@ -365,31 +390,57 @@
       <div>
         <details id="formats">
           <summary>Quel fichier télécharger&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe">lanceur EXE</a> suffit pour commencer. Il s’ouvre sans installation. L’<a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip">archive ZIP</a> contient le même lanceur, le guide <strong>README.md</strong>, les thèmes, une copie de l’exemple Horizon, les captures et l’audit consultable hors ligne. Extrayez tout le ZIP avant d’ouvrir <strong>DEYStudio.exe</strong>.</p><p>DEYStudio est gratuit. Les programmes de création se téléchargent séparément depuis le lanceur. Vous pouvez aussi utiliser les logiciels déjà présents sur votre PC.</p>
+          <p><strong>Linux.</strong> L’<a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux-x86_64.AppImage">AppImage x86_64</a> s’ouvre sans installer le lanceur. Sous Debian ou Ubuntu, le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux.deb">paquet .deb</a> permet une installation classique. L’<a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/DEYStudio-0.2.1-Linux.zip">archive ZIP Linux</a> contient le JAR, un script de lancement et la documentation. Les trois formats nécessitent Java 11 ou ultérieur avec prise en charge graphique. Un environnement Java limité au mode <em>headless</em> ne suffit pas.</p>
+          <p><strong>Windows.</strong> Le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.exe">lanceur EXE</a> suffit. Le <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/DEYStudio-0.2-Windows.zip">ZIP Windows</a> contient aussi le guide, les thèmes, une copie de l’exemple Horizon, les captures et l’audit hors connexion. Extrayez tout le ZIP avant d’ouvrir <strong>DEYStudio.exe</strong>.</p>
+          <p>La version 0.2.1 ajoute Linux. Les deux fichiers Windows restent identiques à ceux de la version 0.2.0. Les logiciels de création se téléchargent séparément.</p>
         </details>
         <details id="verification">
           <summary>Comment vérifier le fichier téléchargé&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Pour cette première version publique, l’exécutable est <strong>non signé</strong>. Windows peut afficher un avertissement. Téléchargez toujours depuis la <a href="https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0">page officielle de la version</a>.</p><p>Dans le dossier du fichier téléchargé, ouvrez PowerShell et exécutez la commande correspondant à votre fichier.</p><pre><code>Get-FileHash .\DEYStudio-0.2-Windows.exe -Algorithm SHA256</code></pre><pre><code>Get-FileHash .\DEYStudio-0.2-Windows.zip -Algorithm SHA256</code></pre><p>Comparez les 64 caractères de la valeur <strong>Hash</strong> à la ligne du même fichier dans <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. Si les valeurs diffèrent, n’ouvrez pas le fichier. Cette comparaison contrôle l’intégrité du téléchargement. Elle ne certifie pas l’identité de l’éditeur.</p>
+          <p>Récupérez les <a href="https://github.com/Deyron023/DEYStudio/releases/download/v0.2.1/SHA256SUMS.txt">empreintes SHA-256 de la version 0.2.1</a>. Ce fichier couvre les trois téléchargements Linux et les deux fichiers Windows. Dans le dossier du téléchargement, exécutez uniquement la commande correspondant à votre fichier.</p>
+          <p><strong>Linux</strong>, dans le terminal</p>
+          <pre><code>sha256sum DEYStudio-0.2.1-Linux-x86_64.AppImage</code></pre>
+          <pre><code>sha256sum DEYStudio-0.2.1-Linux.deb</code></pre>
+          <pre><code>sha256sum DEYStudio-0.2.1-Linux.zip</code></pre>
+          <p><strong>Windows</strong>, dans PowerShell</p>
+          <pre><code>Get-FileHash .\DEYStudio-0.2-Windows.exe -Algorithm SHA256</code></pre>
+          <pre><code>Get-FileHash .\DEYStudio-0.2-Windows.zip -Algorithm SHA256</code></pre>
+          <p>Comparez les 64 caractères de l’empreinte à la ligne du même fichier dans <strong>SHA256SUMS.txt</strong>. En cas de différence, n’ouvrez pas le fichier. Cette comparaison contrôle l’intégrité du téléchargement. Elle ne certifie pas l’identité de l’éditeur. Les lanceurs Windows et Linux sont distribués sans signature numérique. Windows peut afficher un avertissement.</p>
+        </details>
+        <details id="flatpak">
+          <summary>À quoi sert Flatpak sous Linux&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>DEYStudio détecte vos applications natives et Flatpak. Si le lanceur ne trouve pas un programme natif, ouvrez sa fiche et choisissez <strong>Localiser…</strong> pour sélectionner son exécutable.</p>
+          <p>Pour installer des logiciels depuis Flathub, <a href="https://flathub.org/fr/setup">installez Flatpak</a> si nécessaire. Après votre confirmation, DEYStudio ajoute le dépôt Flathub à votre compte si nécessaire et y installe les logiciels choisis. Leurs dépendances peuvent représenter plusieurs Go au premier téléchargement.</p>
+          <p><strong>PDFsam Basic 6.0.11</strong> suit une procédure distincte sous Linux x86-64. Le lanceur télécharge l’archive officielle, contrôle son empreinte SHA-256 et l’extrait avec <code>tar</code> et <code>gzip</code>. Prévoyez ces deux outils sur votre machine.</p>
+        </details>
+        <details id="fuse">
+          <summary>Comment lancer l’AppImage sans FUSE&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Après avoir <a href="#verification">vérifié l’AppImage</a>, ouvrez le terminal dans le dossier de téléchargement, puis exécutez ces deux commandes. Java 11 ou plus récent avec prise en charge graphique reste nécessaire.</p>
+          <pre><code>chmod +x DEYStudio-0.2.1-Linux-x86_64.AppImage
+./DEYStudio-0.2.1-Linux-x86_64.AppImage --appimage-extract-and-run</code></pre>
         </details>
         <details id="graphite">
           <summary>Quels logiciels proposent Graphite&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Inkscape, GIMP et darktable disposent de profils séparés. Pour retrouver les réglages habituels, fermez l’éditeur et choisissez <strong>Ouvrir sans Graphite</strong>. Dans darktable, le catalogue Graphite est distinct. Pour un premier essai, utilisez des copies des photos et de leurs fichiers XMP.</p><p>Krita et Blender 4.5 acceptent un thème à importer. Le guide du ZIP détaille la procédure. Les treize autres applications utilisent leur propre interface.</p>
+          <p>Inkscape, GIMP 3 et darktable disposent de profils séparés. Choisissez <strong>Ouvrir avec Graphite</strong> dans la fiche de l’éditeur. Avec Inkscape, <strong>Essayer Horizon.svg</strong> ouvre un dessin en cinq calques. Pour retrouver les réglages habituels, fermez l’éditeur puis choisissez <strong>Ouvrir sans Graphite</strong>. Dans darktable, le catalogue Graphite est distinct. Pour un premier essai, utilisez des copies des photos et de leurs fichiers XMP.</p>
+          <p>Krita et Blender 4.5 acceptent un thème à importer. Le bouton <strong>Thèmes</strong> ouvre les fichiers nécessaires. Les treize autres applications utilisent leur propre interface.</p>
         </details>
         <details id="adobe">
           <summary>Puis-je reprendre mes projets Adobe&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Cela dépend du logiciel et du fichier. Gardez les originaux et travaillez sur des copies. Comparez les calques d’un PSD dans GIMP, demandez un AI compatible PDF pour Inkscape ou un IDML pour Scribus. Le thème modifie l’interface et ne change pas la prise en charge des formats. L’<a href="Audit.html">audit détaillé</a> décrit les limites par outil.</p>
+          <p>Cela dépend du logiciel et du fichier. Gardez les originaux et travaillez sur des copies. Comparez les calques d’un PSD dans GIMP, demandez un AI compatible PDF pour Inkscape ou un IDML pour Scribus. Le thème modifie l’interface et ne change pas la prise en charge des formats. L’<a href="Audit.html">audit détaillé</a> décrit les limites des versions Windows.</p>
         </details>
         <details id="installation-aide">
-          <summary>Que faire si une application manque&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Tapez <kbd>F5</kbd> dans le lanceur. Si le logiciel est déjà installé, ouvrez sa fiche et choisissez <strong>Localiser…</strong> pour sélectionner son exécutable. Si un téléchargement échoue, utilisez <strong>Réessayer</strong>, puis le lien <strong>Site officiel</strong> si nécessaire.</p><p>Chaque installateur peut demander des droits d’administration ou des composants supplémentaires. HandBrake 1.11.2 nécessite .NET Desktop Runtime 10 x64. LibreOffice peut demander Visual C++ Redistributable x64. Inkscape et Natron utilisent l’outil tar de Windows pour l’extraction.</p>
+          <summary>Que faire si une application manque sous Windows&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Tapez <kbd>F5</kbd> dans le lanceur. Si le logiciel est déjà installé, ouvrez sa fiche et choisissez <strong>Localiser…</strong> pour sélectionner son exécutable. Si un téléchargement échoue, utilisez <strong>Réessayer</strong>, puis le lien <strong>Site officiel</strong> si nécessaire.</p>
+          <p>Chaque installateur peut demander des droits d’administration ou des composants supplémentaires. HandBrake 1.11.2 nécessite .NET Desktop Runtime 10 x64. LibreOffice peut demander Visual C++ Redistributable x64. Inkscape et Natron utilisent l’outil tar de Windows pour l’extraction.</p>
         </details>
         <details id="fichiers">
-          <summary>Où sont conservés les téléchargements&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Cliquez sur <strong>Dossier des fichiers</strong> dans <strong>Téléchargements</strong> pour ouvrir <code>%LOCALAPPDATA%\DEYStudio\Telechargements</code>. Une fois l’installation terminée et les assistants fermés, vous pouvez effacer les anciens paquets. Prévoyez de l’espace en plus pour l’extraction et les logiciels installés.</p>
+          <summary>Où sont conservés les fichiers de DEYStudio&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><strong>Sous Linux</strong>, les données sont dans <code>~/.local/share/deystudio</code> ou dans le sous-dossier <code>deystudio</code> de <code>XDG_DATA_HOME</code> si celui-ci est défini. Les profils et le dessin d’une application Flatpak se trouvent dans <code>~/.var/app/IDENTIFIANT/config/deystudio</code>. Sauvegardez vos dessins et vos catalogues avant toute réinitialisation.</p>
+          <p><strong>Sous Windows</strong>, cliquez sur <strong>Dossier des fichiers</strong> dans <strong>Téléchargements</strong> pour ouvrir <code>%LOCALAPPDATA%\DEYStudio\Telechargements</code>. Une fois l’installation terminée et les assistants fermés, vous pouvez effacer les anciens paquets. Prévoyez de l’espace en plus pour l’extraction et les logiciels installés.</p>
         </details>
         <details id="essais">
           <summary>Quels essais ont été réalisés&nbsp;?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Les 17 adresses ont été contrôlées. Inkscape, NAPS2 et Natron ont été téléchargés et vérifiés intégralement. Le parcours complet jusqu’à l’ouverture du logiciel a été testé avec Inkscape. Les autres installations et la fidélité des projets complexes restent à vérifier.</p>
+          <p><strong>Linux.</strong> Les trois formats ont démarré sous Debian 13 avec OpenJDK 21. Les essais ont couvert le lanceur graphique, la recherche, l’ouverture d’Horizon dans Inkscape et la vérification puis l’extraction de PDFsam. L’AppImage a été testée en mode extraction et le paquet Debian après décompression. Les 16 références Flathub ont été vérifiées en ligne. L’ajout de la source et de sa clé a été testé dans la machine virtuelle hors ligne, où l’installation des applications Flatpak a été simulée.</p>
+          <p>Les 17 adresses Windows ont été contrôlées. Inkscape, NAPS2 et Natron ont été téléchargés et vérifiés intégralement. Le parcours complet jusqu’à l’ouverture du logiciel a été testé avec Inkscape. Les autres installations et la fidélité des projets complexes restent à vérifier.</p>
         </details>
       </div>
     </section>
@@ -398,7 +449,7 @@
     <div class="wrap">
       <a class="brand" href="#haut" aria-label="DEYStudio, retour en haut"><img width="40" height="40" src="DEYStudio.svg" alt=""><span>DEY<b>Studio</b></span></a>
       <div class="links">
-        <a href="https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.0">Version 0.2.0</a>
+        <a href="https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.1">Version 0.2.1</a>
         <a href="https://github.com/Deyron023/DEYStudio">GitHub<svg aria-hidden="true"><use href="#i-external"/></svg></a>
         <a href="#haut">Haut de page<svg aria-hidden="true"><use href="#i-up"/></svg></a>
       </div>
