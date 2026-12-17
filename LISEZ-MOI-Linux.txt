@@ -1,0 +1,130 @@
+DEYStudio 0.2.1 pour Linux
+17 décembre 2026
+
+Choisissez un seul des trois formats ci-dessous. Tous nécessitent une session
+graphique et Java 11 ou plus récent avec prise en charge graphique (OpenJDK JRE).
+Une installation limitée au mode « headless » ne suffit pas pour l’interface.
+Les logiciels de création s’ajoutent ensuite au choix dans Téléchargements.
+Le catalogue de référence est celui de Linux x86-64.
+
+Téléchargements et contrôle
+https://github.com/Deyron023/DEYStudio/releases/tag/v0.2.1
+
+Téléchargez SHA256SUMS.txt et le paquet choisi depuis la même version. Ouvrez
+le terminal dans leur dossier, puis exécutez la commande suivante.
+
+    sha256sum --check --ignore-missing SHA256SUMS.txt
+
+Vérifiez que le nom de votre paquet apparaît avec un résultat « OK » ou
+« Réussi ». En cas de différence ou si le fichier est absent du résultat,
+n’exécutez pas le paquet. Les empreintes servent à vérifier le contenu.
+Cette version est distribuée sans signature numérique du lanceur.
+
+1. Démarrer
+
+AppImage pour processeur x86-64
+Dans les propriétés du fichier, autorisez l’exécution puis ouvrez-le.
+Depuis un terminal dans le dossier du fichier, vous pouvez aussi utiliser
+
+    chmod +x DEYStudio-0.2.1-Linux-x86_64.AppImage
+    ./DEYStudio-0.2.1-Linux-x86_64.AppImage
+
+Sur un système sans montage FUSE, essayez le mode d’extraction temporaire.
+
+    ./DEYStudio-0.2.1-Linux-x86_64.AppImage --appimage-extract-and-run
+
+Paquet Debian ou Ubuntu
+Ouvrez DEYStudio-0.2.1-Linux.deb dans l’installateur de votre distribution.
+Le gestionnaire de paquets prend en charge les dépendances. Cherchez ensuite
+DEYStudio dans le menu des applications ou lancez la commande deystudio.
+
+ZIP portable
+Extrayez tout le ZIP. Dans le dossier contenant DEYStudio.jar, exécutez
+
+    sh DEYStudio.sh
+
+Vous pouvez aussi lancer le programme avec java -jar DEYStudio.jar.
+Pour un diagnostic sans installation, utilisez la commande suivante.
+
+    java -jar DEYStudio.jar --diagnostic
+
+2. Choisir ses applications
+
+Dans Applications, recherchez un logiciel par son nom, un nom Adobe ou un usage
+avec Ctrl + F. « Sur ce PC » montre les applications trouvées. Appuyez sur F5
+pour renouveler la détection. Pour une installation ailleurs, ouvrez la fiche
+puis « Localiser… » et choisissez un programme exécutable de confiance.
+« Changer de chemin… » permet de revenir à la détection automatique.
+
+Dans Téléchargements, cochez les logiciels souhaités, cliquez sur « Installer
+la sélection », lisez la liste et confirmez avec « Télécharger et installer ».
+Vous pouvez aussi utiliser « Installer » sur une seule ligne. L’installation
+peut prendre plusieurs minutes par programme. « Annuler » interrompt la file.
+Les applications déjà installées sont conservées. En cas d’échec, utilisez
+« Réessayer » ou ouvrez le site de l’éditeur depuis sa fiche.
+
+Pour 17 des 18 applications, installez Flatpak au préalable. Le bouton
+« Configurer Flatpak » mène aux instructions pour chaque distribution.
+https://flathub.org/fr/setup
+
+Après votre confirmation, le lanceur ajoute le dépôt officiel Flathub à
+votre compte si nécessaire et demande à Flatpak d’installer les versions
+stables et leurs dépendances. Le volume initial peut atteindre plusieurs Go.
+Les 17 applications correspondent à 16 paquets. Writer et Draw partagent
+LibreOffice. Les mises à jour et la désinstallation de ces applications se
+gèrent ensuite avec Flatpak ou la logithèque de votre bureau.
+
+PDFsam Basic 6.0.11 s’ajoute directement depuis le lanceur sous Linux x86-64.
+DEYStudio télécharge les 99,7 Mo de l’archive de l’éditeur, contrôle son
+empreinte SHA-256 et utilise tar et gzip pour l’extraire dans le dossier
+applications des données de DEYStudio. Prévoyez de l’espace pour l’extraction.
+Les prochaines versions de PDFsam devront être mises à jour séparément.
+
+3. Essayer Graphite
+
+Inkscape, GIMP 3 et darktable disposent de profils de travail indépendants.
+Fermez l’éditeur avant de changer de profil. « Ouvrir sans Graphite » utilise
+les réglages habituels. La version d’un logiciel peut changer le rendu.
+
+Avec Inkscape 1.4, choisissez « Essayer Horizon.svg » pour ouvrir un dessin
+à cinq calques. Masquez le calque Voilier puis réaffichez-le. Si le jeu de
+raccourcis Illustrator est fourni, V sélectionne et P active la plume.
+Les feuilles de style personnalisées nécessitent Inkscape 1.4.3 ou ultérieur.
+Rouvrir le dessin conserve vos modifications. Le ZIP contient l’original.
+
+Avec GIMP 3, disposez les panneaux à votre convenance. Avec darktable 5,
+le catalogue et le cache Graphite sont indépendants du catalogue habituel.
+Essayez d’abord des copies des photos et fichiers XMP.
+
+Le bouton Thèmes ouvre les fichiers de référence. Dans Krita, copiez
+krita/DEYGraphite.colors dans le sous-dossier color-schemes du dossier
+de ressources de Krita, puis relancez le logiciel et choisissez le thème.
+Dans Blender 4.5, sauvegardez votre thème, ouvrez Édition → Préférences →
+Thèmes → Installer puis choisissez blender/DEYGraphite.xml. Si une application
+Flatpak limite l’accès au dossier, copiez le thème dans un dossier accessible.
+Les treize autres fiches proposent des réglages dans les interfaces natives.
+
+Le bouton Audit ouvre dans le navigateur les cinq chapitres du comparatif
+hors ligne. Les exemples d’installation de cet audit concernent Windows.
+Pour Linux, utilisez les indications de ce guide. Avant toute migration,
+testez les formats de fichiers et les échanges sur des copies de vos projets.
+
+4. Données locales et désinstallation
+
+Les données du lanceur se trouvent dans ~/.local/share/deystudio, ou dans
+le sous-dossier deystudio de XDG_DATA_HOME si ce chemin est configuré.
+Le dossier chemins contient vos emplacements manuels, Graphite-v1 contient
+les profils des programmes natifs et exemples contient le dessin de travail.
+Pour une application Flatpak, les profils et le dessin se trouvent dans
+~/.var/app/IDENTIFIANT/config/deystudio pour cette application.
+
+Pour réinitialiser un profil, fermez le logiciel puis renommez son dossier
+Graphite-v1 correspondant en conservant une sauvegarde. Conservez toujours
+vos dessins, vos catalogues darktable et vos autres documents personnels.
+Pour retirer le lanceur, utilisez votre gestionnaire de logiciels pour le
+paquet Debian ou retirez l’AppImage ou le dossier extrait du ZIP. Vos données
+et les éditeurs installés séparément restent en place.
+
+DEYStudio est un lanceur gratuit indépendant d’Adobe et des éditeurs référencés.
+Chaque logiciel conserve sa licence et ses propres conditions d’utilisation.
+https://deyron023.github.io/DEYStudio/
